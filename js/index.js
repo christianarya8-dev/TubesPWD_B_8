@@ -2,6 +2,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.querySelector("form");
     if (!form) return;
 
+    // Cegah script berjalan dua kali pada form yang sama
+    if (form.dataset.jsIndexAktif === "true") return;
+    form.dataset.jsIndexAktif = "true";
+
     const selectRuangan = form.querySelector('[name="id_ruangan"]');
     const inputTanggal = form.querySelector('[name="tanggal"]');
     const inputMulai = form.querySelector('[name="jam_mulai"]');
@@ -15,9 +19,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Buat teks info kapasitas otomatis di bawah input peserta
-    let infoKapasitas = null;
-    if (inputPeserta) {
+    let infoKapasitas = document.getElementById("info_kapasitas");
+    if (inputPeserta && !infoKapasitas) {
         infoKapasitas = document.createElement("small");
+        infoKapasitas.id = "info_kapasitas";
         infoKapasitas.style.display = "block";
         infoKapasitas.style.marginTop = "4px";
         infoKapasitas.style.color = "#243b53";
@@ -25,9 +30,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Buat teks info durasi otomatis di bawah input jam selesai
-    let infoDurasi = null;
-    if (inputSelesai) {
+    let infoDurasi = document.getElementById("info_durasi");
+    if (inputSelesai && !infoDurasi) {
         infoDurasi = document.createElement("small");
+        infoDurasi.id = "info_durasi";
         infoDurasi.style.display = "block";
         infoDurasi.style.marginTop = "4px";
         inputSelesai.insertAdjacentElement("afterend", infoDurasi);
@@ -61,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (selectRuangan) {
         selectRuangan.addEventListener("change", perbaruiInfoKapasitas);
     }
-    // Jalankan juga saat halaman pertama kali dibuka (pinjam & edit)
+    // Jalankan saat halaman pertama kali dibuka (pinjam & edit)
     perbaruiInfoKapasitas();
 
     // Hitung durasi peminjaman secara real-time
