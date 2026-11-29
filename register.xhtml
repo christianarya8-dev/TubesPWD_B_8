@@ -1,68 +1,289 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="id">
 <head>
-    <title>Registrasi - CampusSpace</title>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="CSS/register.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi — CampusSpace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#00236F',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#DCE1FF',
+            'on-primary-container': '#00164E',
+            'secondary': '#555D7E',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#EFF0FF',
+            'on-secondary-container': '#262F4D',
+            'tertiary': '#4B1C00',
+            'on-tertiary': '#FFFFFF',
+            'tertiary-container': '#FFDBCB',
+            'on-tertiary-container': '#552000',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'background': '#FAF8FF',
+            'on-background': '#1A1B21',
+            'surface': '#FAF8FF',
+            'surface-dim': '#DAD9E1',
+            'surface-bright': '#FAF8FF',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F4F3FA',
+            'surface-container': '#EEEDF4',
+            'surface-container-high': '#E9E7EF',
+            'surface-container-highest': '#E3E1E9',
+            'on-surface': '#1A1B21',
+            'surface-variant': '#E1E1EF',
+            'on-surface-variant': '#444651',
+            'outline': '#757682',
+            'outline-variant': '#C5C5D3',
+            'inverse-surface': '#2F3036',
+            'inverse-on-surface': '#F1F0F7',
+            'inverse-primary': '#B6C4FF',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.35px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .pesan {
+      background-color: #FFDAD6;
+      color: #93000A;
+      border: 1px solid #F5B7B1;
+    }
+    .status-email {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+    }
+    .status-email.memeriksa {
+      display: block;
+      color: #555D7E;
+    }
+    .status-email.tersedia {
+      display: block;
+      color: #15803D;
+    }
+    .status-email.terpakai {
+      display: block;
+      color: #BA1A1A;
+    }
+    input.input-error {
+      border-color: #BA1A1A !important;
+    }
+    input.input-sukses {
+      border-color: #15803D !important;
+    }
+  </style>
 </head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
 
-<body>
-<div class="kotak">
+    <!-- Kiri: Form Registrasi -->
+    <main class="lg:col-span-6 flex flex-col justify-between p-gutter-lg sm:p-gutter-xl lg:p-section bg-surface-container-lowest">
+      <header class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-surface">CampusSpace</span>
+          <span class="font-body text-label-md text-on-surface-variant">Sistem Peminjaman Ruangan Kampus</span>
+        </div>
+      </header>
 
-    <h1>CampusSpace</h1>
-    <h2>Daftar Akun Mahasiswa</h2>
+      <div class="w-full max-w-md mx-auto py-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">Daftar Akun Mahasiswa</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Buat akun baru menggunakan email kampus untuk mengajukan peminjaman ruangan dan memantau jadwal.
+          </p>
+        </div>
 
-    <!-- PESAN_START -->
-    <p class="pesan">{{PESAN}}</p>
-    <!-- PESAN_END -->
+        <!-- PESAN_START -->
+        <p class="pesan rounded px-3.5 py-2.5 text-label-lg" role="alert">{{PESAN}}</p>
+        <!-- PESAN_END -->
 
-    <form action="register.php" method="post">
+        <form class="flex flex-col gap-gutter-md" action="register.php" method="post">
+          <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
 
-        <input type="hidden"
-               name="csrf_token"
-               value="{{CSRF_TOKEN}}" />
+          <!-- Nama Lengkap -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Nama Lengkap</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-outline text-title-lg absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+              <input type="text" id="nama" name="nama_lengkap" maxlength="100" value="{{NAMA_LAMA}}" placeholder="Masukkan nama lengkap" required class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
 
-        <label for="nama">Nama Lengkap</label>
-        <input type="text"
-               id="nama"
-               name="nama_lengkap"
-               maxlength="100"
-               value="{{NAMA_LAMA}}"
-               required="required" />
+          <!-- Email + Status Ketersediaan -->
+          <div class="flex flex-col gap-1.5">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-outline text-title-lg absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="reg-email" type="email" name="email" maxlength="150" value="{{EMAIL_LAMA}}" placeholder="Masukkan email kampus" inputmode="email" required class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+            <small id="status-email" class="status-email" aria-live="polite"></small>
+          </div>
 
-        <label for="email">Email</label>
-        <input type="email"
-               id="email"
-               name="email"
-               maxlength="150"
-               value="{{EMAIL_LAMA}}"
-               required="required" />
-        <small id="status-email" class="status-email" aria-live="polite"></small>
+          <!-- Password -->
+          <div class="flex flex-col gap-1.5">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-outline text-title-lg absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="reg-password" type="password" name="kata_sandi" minlength="8" placeholder="Masukkan password" autocomplete="new-password" required class="w-full pl-10 pr-11 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                <button type="button" id="toggle-reg-password" aria-label="Tampilkan password" class="absolute right-2.5 p-1 text-outline hover:text-on-surface rounded transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" id="toggle-reg-icon" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+            <span class="font-body text-label-md text-on-surface-variant">Minimal 8 karakter</span>
+          </div>
 
-        <label for="sandi">Password</label>
-        <input type="password"
-               id="sandi"
-               name="kata_sandi"
-               minlength="8"
-               required="required" />
+          <!-- Konfirmasi Password -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Konfirmasi Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-outline text-title-lg absolute left-3 pointer-events-none" aria-hidden="true">verified_user</span>
+              <input id="reg-confirm" type="password" name="konfirmasi_sandi" minlength="8" placeholder="Ulangi password" autocomplete="new-password" required class="w-full pl-10 pr-11 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+              <button type="button" id="toggle-confirm-password" aria-label="Tampilkan konfirmasi password" class="absolute right-2.5 p-1 text-outline hover:text-on-surface rounded transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" id="toggle-confirm-icon" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
 
-        <label for="konfirmasi">Konfirmasi Password</label>
-        <input type="password"
-               id="konfirmasi"
-               name="konfirmasi_sandi"
-               minlength="8"
-               required="required" />
+          <!-- Tombol Submit -->
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span>Daftar Sekarang</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
 
-        <button type="submit">Daftar Sekarang</button>
-    </form>
+        <p class="font-body text-body-md text-on-surface-variant text-center">
+          Sudah punya akun?
+          <a href="login.php" class="font-label text-label-lg text-primary hover:underline">Login di sini</a>
+        </p>
+      </div>
 
-    <p class="bawah">
-        Sudah punya akun?
-        <a href="login.php">Login</a>
-    </p>
+      <footer class="flex items-center justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+        <span class="font-body text-label-md text-on-surface-variant">CampusSpace · Layanan Fasilitas Akademik</span>
+        <span class="font-mono text-mono-md text-on-surface-variant">v2.4</span>
+      </footer>
+    </main>
 
-</div>
-<script src="JS/auth.js"></script>
-    <script src="js/auth.js"></script>
+    <!-- Kanan: Visual Arsitektur Kampus -->
+    <aside class="hidden lg:flex lg:col-span-6 relative bg-surface-container p-gutter-xl flex-col justify-end overflow-hidden">
+      <img src="images/campus_atrium_foto_login.jpeg" alt="Atrium dan ruang belajar modern kampus dengan pencahayaan alami" class="absolute inset-0 w-full h-full object-cover">
+      <div class="relative z-10 bg-surface-container-lowest/95 backdrop-blur-sm border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm max-w-lg shadow-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">how_to_reg</span>
+            <span>Pendaftaran Instan Akun Kampus</span>
+          </span>
+        </div>
+        <h2 class="font-headline text-title-lg text-on-surface text-balance">Akses cepat ke seluruh ruang diskusi, seminar, dan aula</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Setelah mendaftar, kamu langsung bisa melihat ketersediaan ruangan di setiap gedung dan memantau status pengajuan secara real-time.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    function wireToggle(btnId, inputId, iconId) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!btn || !input || !icon) return;
+      btn.addEventListener('click', () => {
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+    }
+    wireToggle('toggle-reg-password', 'reg-password', 'toggle-reg-icon');
+    wireToggle('toggle-confirm-password', 'reg-confirm', 'toggle-confirm-icon');
+  </script>
+  <script src="JS/auth.js"></script>
 </body>
 </html>
