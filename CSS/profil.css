@@ -97,8 +97,7 @@ h1::after {
 /*
    INFO AKUN
    Pola garis miring tipis dan garis kiri tebal, sama seperti
-   panel admin pada halaman menu
-*/
+   panel admin pada halaman menu */
 .info-akun {
   background-color: var(--bg-subtle);
   background-image: repeating-linear-gradient(
@@ -121,8 +120,7 @@ h1::after {
 }
 
 /*
-   FORM & INPUT
-  */
+   FORM & INPUT */
 label {
   display: block;
   font-weight: 700;
@@ -165,8 +163,7 @@ input:disabled {
   cursor: not-allowed;
 }
 
-  /*TOMBOL AKSI (HITAM PENUH)
-  */
+  /*TOMBOL AKSI (HITAM PENUH) */
 button {
   width: 100%;
   margin-top: 28px;
@@ -196,9 +193,8 @@ button:active {
   box-shadow: none;
 }
 
-/* =========================================================
-   NOTIFIKASI & PESAN
-   ========================================================= */
+/*
+   NOTIFIKASI & PESAN */
 .notifikasi {
   padding: 13px 16px;
   border-radius: var(--radius-sm);

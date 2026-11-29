@@ -140,9 +140,8 @@ textarea:disabled {
   cursor: not-allowed;
 }
 
-/* =========================================================
-   TOMBOL AKSI (HITAM PENUH)
-   ========================================================= */
+/* 
+   TOMBOL AKSI (HITAM PENUH) */
 button {
   margin-top: 26px;
   padding: 13px 26px;
@@ -171,9 +170,8 @@ button:active {
   box-shadow: none;
 }
 
-/* =========================================================
-   PESAN NOTIFIKASI
-   ========================================================= */
+/* 
+   PESAN NOTIFIKASI */
 .pesan {
   padding: 13px 16px;
   margin: 16px 0;
@@ -196,9 +194,8 @@ button:active {
   border-left: 6px solid var(--danger);
 }
 
-/* =========================================================
-   NAVIGASI BAWAH
-   ========================================================= */
+/* 
+   NAVIGASI BAWAH */
 .bawah {
   display: flex;
   flex-wrap: wrap;

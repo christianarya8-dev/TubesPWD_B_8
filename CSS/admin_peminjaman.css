@@ -26,9 +26,8 @@
   box-sizing: border-box;
 }
 
-/* =========================================================
-   DASAR HALAMAN
-   ========================================================= */
+/* 
+   DASAR HALAMAN */
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-app);
@@ -57,9 +56,8 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* =========================================================
-   NAVBAR ADMIN
-   ========================================================= */
+/*
+   NAVBAR ADMIN */
 .navbar-admin {
   background: var(--ink);
   padding: 16px 24px;
@@ -140,9 +138,8 @@ textarea:focus-visible {
   transform: translateY(1px);
 }
 
-/* =========================================================
-   JUDUL HALAMAN
-   ========================================================= */
+/* 
+   JUDUL HALAMAN */
 h1 {
   color: var(--ink);
   margin: 0 auto 20px;
@@ -155,9 +152,8 @@ h1 {
   text-align: left;
 }
 
-/* =========================================================
-   MENU STATUS (FILTER TAB)
-   ========================================================= */
+/* 
+   MENU STATUS (FILTER TAB) */
 .menu-status {
   display: flex;
   flex-wrap: wrap;
@@ -207,9 +203,8 @@ h1 {
   color: var(--paper);
 }
 
-/* =========================================================
-   TABEL DATA
-   ========================================================= */
+/* 
+   TABEL DATA */
 table {
   width: 100%;
   border-collapse: separate;
@@ -324,8 +319,7 @@ td[colspan] {
 }
 
 /* 
-   INPUT & TEXTAREA
-    */
+   INPUT & TEXTAREA */
 textarea {
   width: 100%;
   max-width: 240px;
@@ -358,8 +352,7 @@ textarea:focus {
 
 /* 
    TOMBOL AKSI ADMIN
-   setuju = hitam penuh, tolak = putih berbingkai hitam
-   */
+   setuju = hitam penuh, tolak = putih berbingkai hitam */
 .grup-tombol-aksi {
   margin-top: 8px;
   display: flex;
@@ -407,8 +400,7 @@ textarea:focus {
 
 /* 
    PESAN NOTIFIKASI
-   sukses = putih berbingkai, error = hitam penuh
-    */
+   sukses = putih berbingkai, error = hitam penuh */
 .pesan {
   padding: 14px 18px;
   background: var(--paper);
@@ -435,8 +427,7 @@ textarea:focus {
 }
 
 /* 
-   RESPONSIF
-   */
+   RESPONSIF */
 @media (max-width: 900px) {
   table {
     display: block;

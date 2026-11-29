@@ -29,8 +29,7 @@
 }
 
 /* 
-   DASAR HALAMAN
-    */
+   DASAR HALAMAN */
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-app);
@@ -54,8 +53,7 @@ button:focus-visible {
 }
 
 /* 
-   KOTAK UTAMA (CARD FORM)
-    */
+   KOTAK UTAMA (CARD FORM) */
 .kotak {
   max-width: 420px;
   width: 100%;
@@ -104,9 +102,8 @@ h2 {
   margin-bottom: 26px;
 }
 
-/* =========================================================
-   FORM & INPUT
-   ========================================================= */
+/* 
+   FORM & INPUT */
 label {
   display: block;
   margin-top: 18px;
@@ -151,8 +148,7 @@ input:disabled {
 }
 
 /* 
-   TOMBOL AKSI (HITAM PENUH)
-    */
+   TOMBOL AKSI (HITAM PENUH) */
 button {
   width: 100%;
   padding: 13px 26px;
@@ -183,8 +179,7 @@ button:active {
 }
 
 /* 
-   PESAN ERROR
-   */
+   PESAN ERROR */
 .pesan {
   padding: 13px 16px;
   margin-bottom: 18px;
@@ -198,8 +193,7 @@ button:active {
 }
 
 /* 
-   TAUTAN BAWAH
-   */
+   TAUTAN BAWAH */
 .bawah {
   text-align: center;
   margin-top: 26px;
@@ -223,8 +217,7 @@ button:active {
 }
 
 /* 
-   RESPONSIF
-   */
+   RESPONSIF */
 @media (max-width: 600px) {
   body {
     padding: 20px 12px;
@@ -248,8 +241,7 @@ button:active {
 }
 
 /*
-  STATUS DETEKSI EMAIL REAL-TIME
-*/
+  STATUS DETEKSI EMAIL REAL-TIME */
 
 .status-email {
   display: block;
