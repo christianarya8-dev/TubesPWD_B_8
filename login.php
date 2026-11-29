@@ -51,11 +51,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt->execute([$email]);
         $pengguna = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$pengguna || !password_verify($password, $pengguna["kata_sandi"])) {
+       if (!$pengguna || !password_verify($password, $pengguna["kata_sandi"])) {
             $pesan = "Email atau password salah.";
         } elseif ($peranDipilih === "admin" && $pengguna["peran"] !== "admin") {
-            $pesan = "Akun ini bukan akun Admin. Silakan pilih peran Mahasiswa.";
-        } elseif ($peranDipilih === "mahasiswa" && $pengguna["peran"] !== "mahasiswa") {
+            $pesan = "Akun ini bukan akun Admin. Silakan pilih peran Mahasiswa / Dosen.";
+        } elseif ($peranDipilih === "mahasiswa" && !in_array($pengguna["peran"], ["mahasiswa", "dosen"], true)) {
             $pesan = "Akun ini terdaftar sebagai " . ucfirst($pengguna["peran"]) . ". Silakan pilih peran yang sesuai.";
         } else {
             session_regenerate_id(true);
