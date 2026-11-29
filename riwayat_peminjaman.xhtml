@@ -1,42 +1,228 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <title>Riwayat Peminjaman - CampusSpace</title>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="CSS/riwayat_peminjaman.css" />
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Peminjaman — CampusSpace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="804e9fc3d9af2402===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00236F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#555D7E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0FF',
+        'on-secondary-container': '#262F4D',
+        'tertiary': '#4B1C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCB',
+        'on-tertiary-container': '#552000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B21',
+        'surface': '#FAF8FF',
+        'surface-dim': '#DAD9E1',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3FA',
+        'surface-container': '#EEEDF4',
+        'surface-container-high': '#E9E7EF',
+        'surface-container-highest': '#E3E1E9',
+        'on-surface': '#1A1B21',
+        'surface-variant': '#E1E1EF',
+        'on-surface-variant': '#444651',
+        'outline': '#757682',
+        'outline-variant': '#C5C5D3',
+        'inverse-surface': '#2F3036',
+        'inverse-on-surface': '#F1F0F7',
+        'inverse-primary': '#B6C4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Riwayat Peminjaman</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pantau status pengajuan atau ubah jadwal peminjaman</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="pinjam_ruangan.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Ajukan Peminjaman</span>
+          </a>
+          <a href="dashboard.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Dashboard</span>
+          </a>
+        </div>
+      </header>
 
-<body>
-<div class="wadah">
-    <h1>Riwayat Peminjaman Ruangan</h1>
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
 
-    <div class="navigasi">
-        <a href="dashboard.php" class="btn-kembali">Kembali ke Dashboard</a>
-        <a href="pinjam_ruangan.php" class="btn-tambah">+ Ajukan Peminjaman Baru</a>
+        <!-- Status Filter Tabs -->
+        <section class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filter Status Riwayat">
+          <button type="button" role="tab" data-status="all" aria-selected="true" class="status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Semua</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-surface-container-lowest/20 font-mono text-mono-md tabular-nums">{{JUMLAH_SEMUA}}</span>
+          </button>
+          <button type="button" role="tab" data-status="pending" aria-selected="false" class="status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Pending</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-md tabular-nums">{{JUMLAH_PENDING}}</span>
+          </button>
+          <button type="button" role="tab" data-status="approved" aria-selected="false" class="status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Approved</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-md tabular-nums">{{JUMLAH_APPROVED}}</span>
+          </button>
+          <button type="button" role="tab" data-status="rejected" aria-selected="false" class="status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Rejected</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-mono-md tabular-nums">{{JUMLAH_REJECTED}}</span>
+          </button>
+          <button type="button" role="tab" data-status="cancelled" aria-selected="false" class="status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Dibatalkan</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-md tabular-nums">{{JUMLAH_CANCELLED}}</span>
+          </button>
+        </section>
+
+        <!-- History Table -->
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Ruangan</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Tanggal &amp; Jam</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Keperluan</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right"><span data-design-text-token="label-md">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {{DAFTAR_BARIS}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
     </div>
+  </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Ruangan</th>
-                <th>Gedung</th>
-                <th>Tanggal</th>
-                <th>Jam</th>
-                <th>Keperluan</th>
-                <th>Peserta</th>
-                <th>Status</th>
-                <th>Catatan Admin</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
+  <script>
+    const tabs = document.querySelectorAll('.status-tab');
+    const rows = document.querySelectorAll('.history-row');
+    const noFilterRow = document.getElementById('no-filter-row');
 
-        <tbody>
-            {{DAFTAR_BARIS}}
-        </tbody>
-    </table>
-</div>
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedStatus = tab.getAttribute('data-status') || 'all';
+        let visibleCount = 0;
 
-<script src="JS/konfirmasi.js"></script>
-    <script src="js/konfirmasi.js"></script>
-</body>
-</html>
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change';
+        });
+
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'status-tab inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+
+        rows.forEach((row) => {
+          const rowStatus = row.getAttribute('data-status') || '';
+          if (selectedStatus === 'all' || rowStatus === selectedStatus) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (noFilterRow) {
+          if (rows.length > 0 && visibleCount === 0) {
+            noFilterRow.classList.remove('hidden');
+          } else {
+            noFilterRow.classList.add('hidden');
+          }
+        }
+      });
+    });
+  </script>
+  <script src="JS/konfirmasi.js"></script>
+</body></html>

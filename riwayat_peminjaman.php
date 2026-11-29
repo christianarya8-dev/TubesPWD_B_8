@@ -20,6 +20,7 @@ function aman($nilai) {
 // Ambil hanya peminjaman milik pengguna yang login
 $sql = "SELECT
             p.id_peminjaman,
+            r.kode_ruangan,
             r.nama_ruangan,
             g.nama_gedung,
             p.tanggal,
@@ -45,14 +46,50 @@ $stmt->execute([
 $riwayat = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $csrfToken = aman($_SESSION["csrf_token"]);
 
+// Hitung jumlah per status untuk tab filter
+$jumlahSemua = count($riwayat);
+$jumlahPending = 0;
+$jumlahApproved = 0;
+$jumlahRejected = 0;
+$jumlahCancelled = 0;
+
+foreach ($riwayat as $item) {
+    $st = $item["status_peminjaman"] ?? "";
+    if ($st === "pending") {
+        $jumlahPending++;
+    } elseif ($st === "approved") {
+        $jumlahApproved++;
+    } elseif ($st === "rejected") {
+        $jumlahRejected++;
+    } elseif ($st === "cancelled") {
+        $jumlahCancelled++;
+    }
+}
+
+$badgeMap = [
+    "pending"   => ["label" => "Pending",    "kelas" => "bg-warning-container text-on-warning-container"],
+    "approved"  => ["label" => "Approved",   "kelas" => "bg-success-container text-on-success-container"],
+    "rejected"  => ["label" => "Rejected",   "kelas" => "bg-error-container text-on-error-container"],
+    "cancelled" => ["label" => "Dibatalkan", "kelas" => "bg-surface-container text-on-surface-variant"]
+];
+
 // Susun baris tabel riwayat peminjaman
 $barisTabelHtml = "";
 
 if (empty($riwayat)) {
-    $barisTabelHtml = '<tr><td colspan="9">Belum ada riwayat peminjaman.</td></tr>';
+    $barisTabelHtml = '
+    <tr>
+      <td colspan="5" class="px-gutter-lg py-gutter-xl text-center">
+        <div class="flex flex-col items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">history</span>
+          <p class="font-body text-body-md text-on-surface-variant">Belum ada riwayat pengajuan peminjaman.</p>
+        </div>
+      </td>
+    </tr>';
 } else {
     foreach ($riwayat as $p) {
         $idPeminjaman = (int)$p["id_peminjaman"];
+        $kodeRuangan = aman($p["kode_ruangan"]);
         $namaRuangan = aman($p["nama_ruangan"]);
         $namaGedung = aman($p["nama_gedung"]);
         $tanggal = aman($p["tanggal"]);
@@ -60,41 +97,73 @@ if (empty($riwayat)) {
         $jamSelesai = aman(substr($p["jam_selesai"], 0, 5));
         $keperluan = aman($p["keperluan"]);
         $jumlahPeserta = (int)$p["jumlah_peserta"];
-        $statusRaw = $p["status_peminjaman"];
-        $statusKelas = aman($statusRaw);
-        $statusLabel = aman(ucfirst($statusRaw));
-        $catatanAdmin = aman($p["catatan_admin"] ?: "-");
+        $statusRaw = $p["status_peminjaman"] ?? "pending";
+        $badge = $badgeMap[$statusRaw] ?? [
+            "label" => ucfirst($statusRaw),
+            "kelas" => "bg-surface-container text-on-surface-variant"
+        ];
+        $catatanAdmin = trim((string)($p["catatan_admin"] ?? ""));
+
+        $catatanHtml = $catatanAdmin !== ""
+            ? '<span class="block mt-1 font-body text-label-md text-on-surface-variant">Catatan: ' . aman($catatanAdmin) . '</span>'
+            : "";
 
         if ($statusRaw === "pending") {
             $kolomAksi = '
-                <div class="grup-aksi">
-                    <a href="edit_peminjaman.php?id=' . $idPeminjaman . '" class="btn-edit">Edit</a>
+                <div class="inline-flex items-center justify-end gap-2">
+                    <a href="edit_peminjaman.php?id=' . $idPeminjaman . '" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                    </a>
                     <form method="post"
                           action="batalkan_peminjaman.php"
-                          class="form-batal"
+                          class="form-batal inline m-0"
                           onsubmit="return confirm(\'Yakin ingin membatalkan peminjaman ini?\');">
                         <input type="hidden" name="csrf_token" value="' . $csrfToken . '" />
                         <input type="hidden" name="id_peminjaman" value="' . $idPeminjaman . '" />
-                        <button type="submit" class="btn-batal">Batalkan</button>
+                        <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-error/30 bg-error-container/50 text-on-error-container font-label text-label-md hover:bg-error hover:text-on-error transition-colors duration-state-change">
+                            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">cancel</span>
+                            <span>Batalkan</span>
+                        </button>
                     </form>
                 </div>';
         } else {
-            $kolomAksi = "-";
+            $kolomAksi = '<span class="font-body text-body-md text-on-surface-variant">-</span>';
         }
 
         $barisTabelHtml .= '
-            <tr>
-                <td>' . $namaRuangan . '</td>
-                <td>' . $namaGedung . '</td>
-                <td>' . $tanggal . '</td>
-                <td>' . $jamMulai . ' - ' . $jamSelesai . '</td>
-                <td>' . $keperluan . '</td>
-                <td>' . $jumlahPeserta . ' orang</td>
-                <td><span class="status-badge ' . $statusKelas . '">' . $statusLabel . '</span></td>
-                <td>' . $catatanAdmin . '</td>
-                <td>' . $kolomAksi . '</td>
+            <tr class="history-row border-b border-outline-variant last:border-b-0 hover:bg-surface-container-low/60 transition-colors duration-state-change"
+                data-status="' . aman($statusRaw) . '">
+                <td class="px-gutter-md py-3.5">
+                    <span class="font-mono text-mono-md text-primary">' . $kodeRuangan . '</span>
+                    <span class="block font-label text-label-lg text-on-surface">' . $namaRuangan . '</span>
+                    <span class="block font-body text-label-md text-on-surface-variant">' . $namaGedung . '</span>
+                </td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface whitespace-nowrap">
+                    <span>' . $tanggal . '</span>
+                    <span class="block font-mono text-mono-md text-on-surface-variant">' . $jamMulai . ' - ' . $jamSelesai . '</span>
+                </td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                    <span>' . $keperluan . '</span>
+                    <span class="block font-body text-label-md text-on-surface-variant tabular-nums">' . $jumlahPeserta . ' orang</span>
+                </td>
+                <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-md ' . $badge["kelas"] . '">' . aman($badge["label"]) . '</span>
+                    ' . $catatanHtml . '
+                </td>
+                <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">' . $kolomAksi . '</td>
             </tr>';
     }
+
+    $barisTabelHtml .= '
+    <tr id="no-filter-row" class="hidden">
+      <td colspan="5" class="px-gutter-lg py-gutter-xl text-center">
+        <div class="flex flex-col items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">filter_list_off</span>
+          <p class="font-body text-body-md text-on-surface-variant">Tidak ada riwayat peminjaman untuk filter status ini.</p>
+        </div>
+      </td>
+    </tr>';
 }
 
 // Muat template HTML
@@ -107,7 +176,12 @@ if ($html === false) {
 
 // Isi placeholder ke template HTML
 $html = strtr($html, [
-    "{{DAFTAR_BARIS}}" => $barisTabelHtml
+    "{{JUMLAH_SEMUA}}"     => (string)$jumlahSemua,
+    "{{JUMLAH_PENDING}}"   => (string)$jumlahPending,
+    "{{JUMLAH_APPROVED}}"  => (string)$jumlahApproved,
+    "{{JUMLAH_REJECTED}}"  => (string)$jumlahRejected,
+    "{{JUMLAH_CANCELLED}}" => (string)$jumlahCancelled,
+    "{{DAFTAR_BARIS}}"     => $barisTabelHtml
 ]);
 
 echo $html;

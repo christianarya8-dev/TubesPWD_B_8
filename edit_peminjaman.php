@@ -22,27 +22,23 @@ $idPeminjaman = filter_input(
     FILTER_VALIDATE_INT
 );
 
-if (!$idPeminjaman) {
-    exit("ID peminjaman tidak valid.");
-}
-
-if ($idPeminjaman < 1) {
+if (!$idPeminjaman || $idPeminjaman < 1) {
     exit("ID peminjaman tidak valid.");
 }
 
 $pesan = "";
 
 // Ambil peminjaman milik akun yang sedang login
-$sql = "SELECT p.*, r.nama_ruangan, r.kapasitas,
-               r.status_ruangan
+$sql = "SELECT p.*, r.kode_ruangan, r.nama_ruangan, r.kapasitas,
+               r.status_ruangan, g.nama_gedung
         FROM peminjaman p
         JOIN ruangan r ON p.id_ruangan = r.id_ruangan
+        JOIN gedung g ON r.id_gedung = g.id_gedung
         WHERE p.id_peminjaman = ?
           AND p.id_pengguna = ?";
 
-$stmt = $koneksi->prepare($sql);
-$stmt->execute([$idPeminjaman, $idPengguna]);
-$peminjaman = $stmt->fetch(PDO::FETCH_ASSOC);
+$stmt =$koneksi->prepare($sql);$stmt->execute([$idPeminjaman,$idPengguna]);
+$peminjaman =$stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$peminjaman) {
     exit("Data peminjaman tidak ditemukan.");
@@ -53,14 +49,14 @@ if ($peminjaman["status_peminjaman"] !== "pending") {
 }
 
 // Nilai awal form diambil dari database
-$tanggalForm = $peminjaman["tanggal"];
+$tanggalForm =$peminjaman["tanggal"];
 $mulaiForm = substr($peminjaman["jam_mulai"], 0, 5);
 $selesaiForm = substr($peminjaman["jam_selesai"], 0, 5);
-$keperluanForm = $peminjaman["keperluan"];
+$keperluanForm =$peminjaman["keperluan"];
 $pesertaForm = (string)(int)$peminjaman["jumlah_peserta"];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $token = $_POST["csrf_token"] ?? "";
+    $token =$_POST["csrf_token"] ?? "";
 
     if (!is_string($token)) {
         http_response_code(403);
@@ -72,9 +68,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit("Permintaan tidak valid.");
     }
 
-    $tanggal = $_POST["tanggal"] ?? "";
-    $mulai = $_POST["jam_mulai"] ?? "";
-    $selesai = $_POST["jam_selesai"] ?? "";
+    $tanggal =$_POST["tanggal"] ?? "";
+    $mulai =$_POST["jam_mulai"] ?? "";
+    $selesai =$_POST["jam_selesai"] ?? "";
     $keperluan = trim($_POST["keperluan"] ?? "");
 
     $peserta = filter_input(
@@ -84,10 +80,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     );
 
     // Simpan input pengguna agar tidak hilang jika terjadi error
-    $tanggalForm = $tanggal;
-    $mulaiForm = $mulai;
-    $selesaiForm = $selesai;
-    $keperluanForm = $keperluan;
+    $tanggalForm =$tanggal;
+    $mulaiForm =$mulai;
+    $selesaiForm =$selesai;
+    $keperluanForm =$keperluan;
     $pesertaForm = (string)($_POST["jumlah_peserta"] ?? "");
 
     // Memastikan format tanggal benar
@@ -96,27 +92,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $tanggal
     );
 
-    $tanggalValid = $tanggalObj &&
+    $tanggalValid =$tanggalObj &&
         $tanggalObj->format("Y-m-d") === $tanggal;
 
     $jamValid =
-        preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/', $mulai) &&
-        preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/', $selesai);
+        preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/',$mulai) &&
+        preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/',$selesai);
 
-    if (!$tanggalValid) {
-        $pesan = "Format tanggal tidak valid.";
-    } elseif (!$jamValid) {
-        $pesan = "Format jam tidak valid.";
-    } elseif ($mulai >= $selesai) {
-        $pesan = "Jam selesai harus lebih besar dari jam mulai.";
-    } elseif (!$peserta) {
-        $pesan = "Jumlah peserta tidak valid.";
-    } elseif ($peserta < 1) {
-        $pesan = "Jumlah peserta minimal 1 orang.";
+    if (!$tanggalValid) {$pesan = "Format tanggal tidak valid.";
+    } elseif (!$jamValid) {$pesan = "Format jam tidak valid.";
+    } elseif ($mulai >= $selesai) {$pesan = "Jam selesai harus lebih besar dari jam mulai.";
+    } elseif (!$peserta) {$pesan = "Jumlah peserta tidak valid.";
+    } elseif ($peserta < 1) {$pesan = "Jumlah peserta minimal 1 orang.";
     } elseif ($keperluan === "") {
         $pesan = "Keperluan wajib diisi.";
-    } elseif (strlen($keperluan) > 255) {
-        $pesan = "Keperluan maksimal 255 karakter.";
+    } elseif (strlen($keperluan) > 255) {$pesan = "Keperluan maksimal 255 karakter.";
     } elseif ($tanggal < date("Y-m-d")) {
         $pesan = "Tanggal peminjaman tidak boleh di masa lalu.";
     } else {
@@ -126,14 +116,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $idRuangan = (int)$peminjaman["id_ruangan"];
 
             // Kunci ruangan agar pemeriksaan jadwal tidak bertabrakan
-            $cekRuang = $koneksi->prepare(
+            $cekRuang =$koneksi->prepare(
                 "SELECT kapasitas, status_ruangan
                  FROM ruangan
                  WHERE id_ruangan = ?
                  FOR UPDATE"
             );
             $cekRuang->execute([$idRuangan]);
-            $ruang = $cekRuang->fetch(PDO::FETCH_ASSOC);
+            $ruang =$cekRuang->fetch(PDO::FETCH_ASSOC);
 
             if (!$ruang) {
                 throw new RuntimeException(
@@ -148,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
             // Pastikan transaksi masih milik pengguna dan berstatus pending
-            $cekPeminjaman = $koneksi->prepare(
+            $cekPeminjaman =$koneksi->prepare(
                 "SELECT status_peminjaman, id_ruangan
                  FROM peminjaman
                  WHERE id_peminjaman = ?
@@ -156,10 +146,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                  FOR UPDATE"
             );
             $cekPeminjaman->execute([
-                $idPeminjaman,
-                $idPengguna
+                $idPeminjaman,$idPengguna
             ]);
-            $dataTerbaru = $cekPeminjaman->fetch(PDO::FETCH_ASSOC);
+            $dataTerbaru =$cekPeminjaman->fetch(PDO::FETCH_ASSOC);
 
             if (!$dataTerbaru) {
                 throw new RuntimeException(
@@ -186,7 +175,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
             // Kecualikan peminjaman yang sedang diedit
-            $cekBentrok = $koneksi->prepare(
+            $cekBentrok =$koneksi->prepare(
                 "SELECT COUNT(*)
                  FROM peminjaman
                  WHERE id_ruangan = ?
@@ -198,12 +187,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                    AND jam_selesai > ?"
             );
 
-            $cekBentrok->execute([
-                $idRuangan,
-                $tanggal,
-                $idPeminjaman,
-                $selesai,
-                $mulai
+            $cekBentrok->execute([$idRuangan,
+                $tanggal,$idPeminjaman,
+                $selesai,$mulai
             ]);
 
             if ((int)$cekBentrok->fetchColumn() > 0) {
@@ -213,7 +199,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
             // Simpan perubahan
-            $update = $koneksi->prepare(
+            $update =$koneksi->prepare(
                 "UPDATE peminjaman
                  SET tanggal = ?,
                      jam_mulai = ?,
@@ -225,14 +211,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                    AND status_peminjaman = 'pending'"
             );
 
-            $update->execute([
-                $tanggal,
-                $mulai,
-                $selesai,
-                $keperluan,
-                $peserta,
-                $idPeminjaman,
-                $idPengguna
+            $update->execute([$tanggal,
+                $mulai,$selesai,
+                $keperluan,$peserta,
+                $idPeminjaman,$idPengguna
             ]);
 
             $koneksi->commit();
@@ -241,17 +223,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
 
         } catch (RuntimeException $e) {
-            if ($koneksi->inTransaction()) {
-                $koneksi->rollBack();
+            if ($koneksi->inTransaction()) {$koneksi->rollBack();
             }
-            $pesan = $e->getMessage();
+            $pesan =$e->getMessage();
 
         } catch (Throwable $e) {
-            if ($koneksi->inTransaction()) {
-                $koneksi->rollBack();
+            if ($koneksi->inTransaction()) {$koneksi->rollBack();
             }
-            error_log($e->getMessage());
-            $pesan = "Gagal menyimpan perubahan.";
+            error_log($e->getMessage());$pesan = "Gagal menyimpan perubahan.";
         }
     }
 }
@@ -271,19 +250,26 @@ if ($pesan !== "") {
     $html = preg_replace('/<!-- PESAN_START -->.*?<!-- PESAN_END -->/s', "", $html);
 }
 
+$labelRuanganLengkap =$peminjaman["nama_ruangan"]
+    . " - " . $peminjaman["nama_gedung"]
+    . " (" . (int)$peminjaman["kapasitas"] . " orang)";
+
 // Isi placeholder ke template HTML
 $html = strtr($html, [
-    "{{ID_PEMINJAMAN}}" => (string)(int)$idPeminjaman,
-    "{{NAMA_RUANGAN}}" => aman($peminjaman["nama_ruangan"]),
-    "{{KAPASITAS}}" => (string)(int)$peminjaman["kapasitas"],
-    "{{PESAN}}" => aman($pesan),
-    "{{CSRF_TOKEN}}" => aman($_SESSION["csrf_token"]),
-    "{{TANGGAL_MIN}}" => date("Y-m-d"),
-    "{{TANGGAL}}" => aman($tanggalForm),
-    "{{JAM_MULAI}}" => aman($mulaiForm),
-    "{{JAM_SELESAI}}" => aman($selesaiForm),
-    "{{KEPERLUAN}}" => aman($keperluanForm),
-    "{{JUMLAH_PESERTA}}" => aman($pesertaForm)
+    "{{ID_PEMINJAMAN}}"        => (string)(int)$idPeminjaman,
+    "{{KODE_RUANGAN}}"         => aman($peminjaman["kode_ruangan"]),
+    "{{NAMA_RUANGAN}}"         => aman($peminjaman["nama_ruangan"]),
+    "{{NAMA_GEDUNG}}"          => aman($peminjaman["nama_gedung"]),
+    "{{LABEL_RUANGAN_LENGKAP}}"=> aman($labelRuanganLengkap),
+    "{{KAPASITAS}}"            => (string)(int)$peminjaman["kapasitas"],
+    "{{PESAN}}"                => aman($pesan),
+    "{{CSRF_TOKEN}}"           => aman($_SESSION["csrf_token"]),
+    "{{TANGGAL_MIN}}"          => date("Y-m-d"),
+    "{{TANGGAL}}"              => aman($tanggalForm),
+    "{{JAM_MULAI}}"            => aman($mulaiForm),
+    "{{JAM_SELESAI}}"          => aman($selesaiForm),
+    "{{KEPERLUAN}}"            => aman($keperluanForm),
+    "{{JUMLAH_PESERTA}}"       => aman($pesertaForm)
 ]);
 
 echo $html;

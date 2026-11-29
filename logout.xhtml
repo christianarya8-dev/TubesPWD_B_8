@@ -1,40 +1,166 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <title>Logout - CampusSpace</title>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="CSS/logout.css" />
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout Berhasil — CampusSpace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="804e9fc3d9af2402===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00236F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#555D7E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0FF',
+        'on-secondary-container': '#262F4D',
+        'tertiary': '#4B1C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCB',
+        'on-tertiary-container': '#552000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B21',
+        'surface': '#FAF8FF',
+        'surface-dim': '#DAD9E1',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3FA',
+        'surface-container': '#EEEDF4',
+        'surface-container-high': '#E9E7EF',
+        'surface-container-highest': '#E3E1E9',
+        'on-surface': '#1A1B21',
+        'surface-variant': '#E1E1EF',
+        'on-surface-variant': '#444651',
+        'outline': '#757682',
+        'outline-variant': '#C5C5D3',
+        'inverse-surface': '#2F3036',
+        'inverse-on-surface': '#F1F0F7',
+        'inverse-primary': '#B6C4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
-<body>
-<div class="kotak">
-    <h1>CampusSpace</h1>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="min-h-screen flex items-center justify-center p-gutter-lg">
+    <section class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+      <div class="h-1.5 w-full bg-primary"></div>
 
-    <!-- KONFIRMASI_START -->
-    <div class="konten">
-        <h2>Konfirmasi Logout</h2>
-        <p>Halo, <strong>{{NAMA_PENGGUNA}}</strong>. Apakah Anda yakin ingin keluar dari sistem?</p>
-
-        <form method="post" action="logout.php" class="grup-aksi">
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{CSRF_TOKEN}}" />
-
-            <button type="submit" class="btn-logout">Ya, Logout</button>
-            <a href="dashboard.php" class="btn-batal">Batal</a>
-        </form>
-    </div>
-    <!-- KONFIRMASI_END -->
-
-    <!-- SELESAI_START -->
-    <div class="konten">
-        <p class="pesan-sukses">Anda telah berhasil keluar dari CampusSpace.</p>
-        <p>Terima kasih telah menggunakan layanan peminjaman ruangan kampus.</p>
-
-        <div class="grup-aksi">
-            <a href="login.php" class="btn-login">Login Kembali</a>
+      <div class="p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">CampusSpace</h1>
+          <div class="w-12 h-1 rounded-full bg-primary"></div>
         </div>
-    </div>
-    <!-- SELESAI_END -->
-</div>
-</body>
-</html>
+
+        <!-- KONFIRMASI_START -->
+        <div class="w-full flex flex-col items-center gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface">Konfirmasi Logout</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Halo, <strong class="text-on-surface">{{NAMA_PENGGUNA}}</strong>. Apakah Anda yakin ingin keluar dari sistem?
+          </p>
+
+          <form method="post" action="logout.php" class="w-full flex flex-col sm:flex-row items-center justify-center gap-gutter-sm pt-gutter-xs">
+            <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
+            <button type="submit" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span>Ya, Logout</span>
+            </button>
+            <a href="dashboard.php" class="w-full sm:w-auto inline-flex items-center justify-center px-gutter-lg py-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span>Batal</span>
+            </a>
+          </form>
+        </div>
+        <!-- KONFIRMASI_END -->
+
+        <!-- SELESAI_START -->
+        <div role="status" class="w-full rounded bg-success-container border border-success/30 px-gutter-md py-3.5 flex items-center justify-center gap-gutter-sm text-on-success-container">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+          <p class="font-label text-label-lg" data-design-text-token="label-lg">Anda telah berhasil keluar dari CampusSpace.</p>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-sm" data-design-text-token="body-md">
+          Terima kasih telah menggunakan layanan peminjaman ruangan kampus.
+        </p>
+
+        <a href="login.php" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+          <span data-design-text-token="label-lg">Login Kembali</span>
+        </a>
+        <!-- SELESAI_END -->
+      </div>
+    </section>
+  </main>
+</body></html>

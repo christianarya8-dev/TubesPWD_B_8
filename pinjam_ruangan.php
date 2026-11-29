@@ -225,7 +225,9 @@ if ($pesan !== "") {
 // Isi placeholder ke template HTML
 $html = strtr($html, [
     "{{PESAN}}" => aman($pesan),
-    "{{KELAS_PESAN}}" => $berhasil ? "sukses" : "error",
+    "{{KELAS_PESAN}}" => $berhasil
+        ? "bg-success-container text-on-success-container border border-success/30"
+        : "bg-error-container text-on-error-container border border-error/30",
     "{{CSRF_TOKEN}}" => aman($_SESSION["csrf_token"]),
     "{{OPSI_RUANGAN}}" => $opsiRuanganHtml,
     "{{TANGGAL_MIN}}" => date("Y-m-d"),

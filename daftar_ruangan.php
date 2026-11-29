@@ -12,7 +12,7 @@ function aman($nilai) {
 $admin = false;
 
 if (isset($_SESSION["id_pengguna"])) {
-    $cekAdmin = $koneksi->prepare(
+    $cekAdmin =$koneksi->prepare(
         "SELECT peran
          FROM pengguna
          WHERE id_pengguna = ?"
@@ -58,52 +58,88 @@ $sql = "SELECT
         ORDER BY r.id_ruangan ASC";
 
 $query = $koneksi->query($sql);
-$dataRuangan = $query->fetchAll(PDO::FETCH_ASSOC);
+$dataRuangan =$query->fetchAll(PDO::FETCH_ASSOC);
 
 $csrfToken = $admin ? aman($_SESSION["csrf_token"]) : "";
-$kolomHeaderAdmin = $admin ? "<th>Fasilitas</th>" : "";
+$kolomHeaderAdmin =$admin ? '<th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Aksi</th>' : "";
+$colspanKosong =$admin ? 6 : 5;
 
 // Susun baris tabel ruangan
 $barisTabelHtml = "";
 
-if (empty($dataRuangan)) {
-    $colspan = $admin ? 6 : 5;
-    $barisTabelHtml = '<tr><td colspan="' . $colspan . '">Belum ada ruangan tersedia.</td></tr>';
+if (empty($dataRuangan)) {$barisTabelHtml = '
+    <tr>
+      <td colspan="' . $colspanKosong . '" class="px-gutter-lg py-gutter-xl text-center">
+        <div class="flex flex-col items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">meeting_room</span>
+          <p class="font-body text-body-md text-on-surface-variant">Belum ada data ruangan yang tersedia.</p>
+        </div>
+      </td>
+    </tr>';
 } else {
-    foreach ($dataRuangan as $ruangan) {
+    foreach ($dataRuangan as$ruangan) {
         $idRuangan = (int)$ruangan["id_ruangan"];
         $kodeRuangan = aman($ruangan["kode_ruangan"]);
         $namaRuangan = aman($ruangan["nama_ruangan"]);
         $namaGedung = aman($ruangan["nama_gedung"]);
         $kapasitas = (int)$ruangan["kapasitas"];
-        $daftarFasilitas = aman($ruangan["daftar_fasilitas"]);
+        $daftarFasilitasRaw =$ruangan["daftar_fasilitas"] ?? "-";
+
+        // Tampilkan fasilitas dalam bentuk tag badge rapi
+        $fasilitasHtml = '<span class="font-body text-body-md text-on-surface-variant">-</span>';
+        if ($daftarFasilitasRaw !== "-" && trim($daftarFasilitasRaw) !== "") {
+            $itemFasilitas = explode(", ", $daftarFasilitasRaw);$chips = [];
+            foreach ($itemFasilitas as $item) {$chips[] = '<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md">' . aman($item) . '</span>';
+            }
+            $fasilitasHtml = '<div class="flex flex-wrap gap-1">' . implode("", $chips) . '</div>';
+        }
 
         $kolomAksiAdmin = "";
-        if ($admin) {
-            $kolomAksiAdmin = '
-                <td class="kolom-aksi">
-                    <a href="edit_ruangan.php?id=' . $idRuangan . '" class="btn-edit">Edit</a>
-                    <form method="post"
-                          action="hapus_ruangan.php"
-                          class="form-hapus"
-                          onsubmit="return confirm(\'Yakin ingin menonaktifkan ruangan ini?\');">
-                        <input type="hidden" name="csrf_token" value="' . $csrfToken . '" />
-                        <input type="hidden" name="id" value="' . $idRuangan . '" />
-                        <button type="submit" class="btn-hapus">Hapus</button>
-                    </form>
+        if ($admin) {$kolomAksiAdmin = '
+                <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-2">
+                        <a href="edit_ruangan.php?id=' . $idRuangan . '" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change">
+                            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+                            <span>Edit</span>
+                        </a>
+                        <form method="post"
+                              action="hapus_ruangan.php"
+                              class="inline m-0"
+                              onsubmit="return confirm(\'Yakin ingin menonaktifkan ruangan ini?\');">
+                            <input type="hidden" name="csrf_token" value="' . $csrfToken . '" />
+                            <input type="hidden" name="id" value="' . $idRuangan . '" />
+                            <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-error/30 bg-error-container/50 text-on-error-container font-label text-label-md hover:bg-error hover:text-on-error transition-colors duration-state-change">
+                                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete</span>
+                                <span>Hapus</span>
+                            </button>
+                        </form>
+                    </div>
                 </td>';
         }
 
         $barisTabelHtml .= '
-            <tr>
-                <td>' . $kodeRuangan . '</td>
-                <td>' . $namaRuangan . '</td>
-                <td>' . $namaGedung . '</td>
-                <td>' . $kapasitas . ' orang</td>
-                <td>' . $daftarFasilitas . '</td>
+            <tr class="room-row border-b border-outline-variant last:border-b-0 hover:bg-surface-container-low/60 transition-colors duration-state-change"
+                data-building="' . $namaGedung . '"
+                data-search="' . strtolower($kodeRuangan . ' ' . $namaRuangan . ' ' .$namaGedung) . '">
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-primary whitespace-nowrap">' . $kodeRuangan . '</td>
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">' . $namaRuangan . '</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant whitespace-nowrap">' . $namaGedung . '</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface whitespace-nowrap tabular-nums">' . $kapasitas . ' orang</td>
+                <td class="px-gutter-md py-3.5">' . $fasilitasHtml . '</td>
                 ' . $kolomAksiAdmin . '
             </tr>';
     }
+
+    // Baris cadangan saat hasil filter/pencarian kosong
+    $barisTabelHtml .= '
+    <tr id="no-match-row" class="hidden">
+      <td colspan="' . $colspanKosong . '" class="px-gutter-lg py-gutter-xl text-center">
+        <div class="flex flex-col items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">search_off</span>
+          <p class="font-body text-body-md text-on-surface-variant">Tidak ada ruangan yang cocok dengan pencarian atau filter gedung.</p>
+        </div>
+      </td>
+    </tr>';
 }
 
 // Muat template HTML

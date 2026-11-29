@@ -1,43 +1,241 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <title>Daftar Ruangan - CampusSpace</title>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="CSS/daftar_ruangan.css" />
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lihat Ruangan — CampusSpace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="804e9fc3d9af2402===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00236F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#555D7E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0FF',
+        'on-secondary-container': '#262F4D',
+        'tertiary': '#4B1C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCB',
+        'on-tertiary-container': '#552000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B21',
+        'surface': '#FAF8FF',
+        'surface-dim': '#DAD9E1',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3FA',
+        'surface-container': '#EEEDF4',
+        'surface-container-high': '#E9E7EF',
+        'surface-container-highest': '#E3E1E9',
+        'on-surface': '#1A1B21',
+        'surface-variant': '#E1E1EF',
+        'on-surface-variant': '#444651',
+        'outline': '#757682',
+        'outline-variant': '#C5C5D3',
+        'inverse-surface': '#2F3036',
+        'inverse-on-surface': '#F1F0F7',
+        'inverse-primary': '#B6C4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lihat Ruangan</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Daftar ruangan dan fasilitas kampus yang tersedia</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- ADMIN_START -->
+          <a href="tambah_ruangan.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Tambah Ruangan</span>
+          </a>
+          <!-- ADMIN_END -->
+          <a href="dashboard.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Dashboard</span>
+          </a>
+        </div>
+      </header>
 
-<body>
-<div class="wadah">
-    <h1>Daftar Ruangan CampusSpace</h1>
- 
-    <div class="navigasi">
-        
-        <a href="dashboard.php" class="btn-nav">Kembali ke Dashboard</a>
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
 
-        <!-- ADMIN_START -->
-        <a href="tambah_ruangan.php" class="btn-tambah">+ Tambah Ruangan</a>
-        <!-- ADMIN_END -->
+        <!-- Filter & Search Bar -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-outline text-title-lg absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="room-search" type="search" placeholder="Cari kode atau nama ruangan..." class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter Gedung">
+            <button type="button" data-building="all" class="filter-chip px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Semua Gedung</span>
+            </button>
+            <button type="button" data-building="Gedung Informatika" class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+              <span data-design-text-token="label-md">Gedung Informatika</span>
+            </button>
+            <button type="button" data-building="Gedung Serbaguna" class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+              <span data-design-text-token="label-md">Gedung Serbaguna</span>
+            </button>
+            <button type="button" data-building="Gedung Perpustakaan" class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+              <span data-design-text-token="label-md">Gedung Perpustakaan</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Rooms Table -->
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Kode</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Nama Ruangan</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Gedung</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Kapasitas</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Fasilitas</span></th>
+                  {{KOLOM_HEADER_ADMIN}}
+                </tr>
+              </thead>
+              <tbody id="room-table-body">
+                {{DAFTAR_BARIS}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
     </div>
+  </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Kode</th>
-                <th>Nama Ruangan</th>
-                <th>Gedung</th>
-                <th>Kapasitas</th>
-                <th>Fasilitas</th>
-                {{KOLOM_HEADER_ADMIN}}
-            </tr>
-        </thead>
+  <script>
+    const searchInput = document.getElementById('room-search');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const roomRows = document.querySelectorAll('.room-row');
+    const noMatchRow = document.getElementById('no-match-row');
+    let selectedBuilding = 'all';
 
-        <tbody>
-            {{DAFTAR_BARIS}}
-        </tbody>
-    </table>
-</div>
+    function filterRooms() {
+      const keyword = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      let visibleCount = 0;
 
-<script src="JS/ruangan.js"></script>
-    <script src="js/ruangan.js"></script>
-</body>
-</html>
+      roomRows.forEach((row) => {
+        const building = row.getAttribute('data-building') || '';
+        const searchText = row.getAttribute('data-search') || '';
+        const matchBuilding = selectedBuilding === 'all' || building === selectedBuilding;
+        const matchKeyword = keyword === '' || searchText.includes(keyword);
+
+        if (matchBuilding && matchKeyword) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (noMatchRow) {
+        if (roomRows.length > 0 && visibleCount === 0) {
+          noMatchRow.classList.remove('hidden');
+        } else {
+          noMatchRow.classList.add('hidden');
+        }
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterRooms);
+    }
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        selectedBuilding = chip.getAttribute('data-building') || 'all';
+
+        filterChips.forEach((c) => {
+          c.className = 'filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md';
+        });
+        chip.className = 'filter-chip px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md';
+
+        filterRooms();
+      });
+    });
+  </script>
+</body></html>
