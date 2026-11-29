@@ -263,8 +263,7 @@ td[colspan] {
    STATUS BADGE
    Dibedakan dengan simbol dan gaya garis:
    pending = garis putus, approved = hitam penuh,
-   rejected = garis tegas, cancelled = abu-abu
-    */
+   rejected = garis tegas, cancelled = abu-abu */
 .status-badge {
   display: inline-flex;
   align-items: center;
