@@ -128,6 +128,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $idRuanganBaru = (int)$koneksi->lastInsertId();
 
             // Simpan fasilitas jika tabel fasilitas tersedia
+            // Simpan fasilitas jika tabel fasilitas tersedia
             if (!empty($valFasilitas)) {
                 $stmtCekFas = $koneksi->prepare(
                     "SELECT id_fasilitas
@@ -136,7 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                      LIMIT 1"
                 );
                 $stmtInsRel = $koneksi->prepare(
-                    "INSERT IGNORE INTO ruangan_fasilitas (id_ruangan, id_fasilitas)
+                    "INSERT IGNORE INTO fasilitas_ruangan (id_ruangan, id_fasilitas)
                      VALUES (?, ?)"
                 );
 

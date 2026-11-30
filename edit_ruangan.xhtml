@@ -1,74 +1,276 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <title>Edit Ruangan - CampusSpace</title>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="CSS/edit_ruangan.css" />
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Data Ruangan Admin — CampusSpace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="804e9fc3d9af2402===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00236F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#555D7E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF0FF',
+        'on-secondary-container': '#262F4D',
+        'tertiary': '#4B1C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCB',
+        'on-tertiary-container': '#552000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B21',
+        'surface': '#FAF8FF',
+        'surface-dim': '#DAD9E1',
+        'surface-bright': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3FA',
+        'surface-container': '#EEEDF4',
+        'surface-container-high': '#E9E7EF',
+        'surface-container-highest': '#E3E1E9',
+        'on-surface': '#1A1B21',
+        'surface-variant': '#E1E1EF',
+        'on-surface-variant': '#444651',
+        'outline': '#757682',
+        'outline-variant': '#C5C5D3',
+        'inverse-surface': '#2F3036',
+        'inverse-on-surface': '#F1F0F7',
+        'inverse-primary': '#B6C4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
-<body>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
 
-<div class="form-box">
-    <h1>Edit Data Ruangan</h1>
-
-    <!-- PESAN_START -->
-    <p class="error">{{PESAN}}</p>
-    <!-- PESAN_END -->
-
-    <form method="post" action="edit_ruangan.php?id={{ID_RUANGAN}}">
-
-        <input type="hidden"
-               name="csrf_token"
-               value="{{CSRF_TOKEN}}" />
-
-        <label for="kode">Kode Ruangan</label>
-        <input type="text"
-               id="kode"
-               name="kode_ruangan"
-               value="{{KODE_RUANGAN}}"
-               required="required" />
-
-        <label for="nama">Nama Ruangan</label>
-        <input type="text"
-               id="nama"
-               name="nama_ruangan"
-               value="{{NAMA_RUANGAN}}"
-               required="required" />
-
-        <label for="gedung">Gedung</label>
-        <select id="gedung"
-                name="id_gedung"
-                required="required">
-            {{OPSI_GEDUNG}}
-        </select>
-
-        <label for="kapasitas">Kapasitas</label>
-        <input type="number"
-               id="kapasitas"
-               name="kapasitas"
-               min="1"
-               value="{{KAPASITAS}}"
-               required="required" />
-
-        <label for="deskripsi">Deskripsi</label>
-        <textarea id="deskripsi"
-                  name="deskripsi"
-                  rows="4"
-                  cols="40">{{DESKRIPSI}}</textarea>
-
-        <label>Fasilitas Ruangan (Opsional)</label>
-        <div class="daftar-fasilitas">
-            {{DAFTAR_FASILITAS}}
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edit Data Ruangan</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Perbarui informasi ruangan, kapasitas, status, dan fasilitas yang tersedia</p>
         </div>
+        <a href="daftar_ruangan.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Kembali ke Daftar</span>
+        </a>
+      </header>
 
-        <button type="submit">Simpan Perubahan</button>
-    </form>
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
 
-    <p class="bawah">
-        <a href="daftar_ruangan.php">Kembali ke Daftar Ruangan</a>
-    </p>
-</div>
+        <!-- PESAN_START -->
+        <div class="px-gutter-md py-3 rounded font-label text-label-lg {{KELAS_PESAN}}" role="alert">
+          {{PESAN}}
+        </div>
+        <!-- PESAN_END -->
 
-<script src="JS/ruangan.js"></script>
-    <script src="js/ruangan.js"></script>
-</body>
-</html>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Edit Room Form -->
+          <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl">
+            <form method="post" action="edit_ruangan.php?id={{ID_RUANGAN}}" class="flex flex-col gap-gutter-md">
+              <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Gedung</span>
+                <select id="input-gedung" name="id_gedung" required class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  {{OPSI_GEDUNG}}
+                </select>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Kode Ruangan</span>
+                  <input id="input-kode" type="text" name="kode_ruangan" value="{{VAL_KODE}}" placeholder="Contoh: IF-205" required class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Kapasitas (orang)</span>
+                  <input id="input-kapasitas" type="number" name="kapasitas" min="1" value="{{VAL_KAPASITAS}}" placeholder="Contoh: 40" required class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface tabular-nums placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nama Ruangan</span>
+                  <input id="input-nama" type="text" name="nama_ruangan" value="{{VAL_NAMA}}" placeholder="Contoh: Lab Komputer Terpadu" required class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Status Ruangan</span>
+                  <select id="input-status" name="status_ruangan" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    {{OPSI_STATUS}}
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Deskripsi</span>
+                <textarea id="input-deskripsi" name="deskripsi" rows="3" placeholder="Keterangan singkat fungsi dan tata letak ruangan..." class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">{{VAL_DESKRIPSI}}</textarea>
+              </label>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fasilitas Ruangan (Opsional)</span>
+                <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Pilih Fasilitas">
+                  {{DAFTAR_FASILITAS}}
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm flex flex-wrap items-center justify-end gap-gutter-sm border-t border-outline-variant">
+                <a href="daftar_ruangan.php" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Batal</span>
+                </a>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                  <span data-design-text-token="label-lg">Simpan Perubahan</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Live Room Directory Preview -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pratinjau Kartu Ruangan</span>
+                <span id="prev-status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Status: Aktif</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="prev-kode" class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">KODE</span>
+                <h2 id="prev-nama" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Nama Ruangan</h2>
+                <p id="prev-gedung" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Gedung · Kapasitas 0 orang</p>
+              </div>
+
+              <p id="prev-deskripsi" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Belum ada deskripsi ruangan.
+              </p>
+
+              <div id="prev-fasilitas" class="flex flex-wrap gap-1.5">
+                <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Tanpa fasilitas khusus</span>
+              </div>
+            </article>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const inGedung = document.getElementById('input-gedung');
+    const inKode = document.getElementById('input-kode');
+    const inNama = document.getElementById('input-nama');
+    const inKap = document.getElementById('input-kapasitas');
+    const inStatus = document.getElementById('input-status');
+    const inDesc = document.getElementById('input-deskripsi');
+    const facChecks = document.querySelectorAll('.fac-check');
+
+    function updatePreview() {
+      const selectedOption = inGedung && inGedung.options[inGedung.selectedIndex];
+      const gedungLabel = (selectedOption && selectedOption.dataset.namaGedung) || (inGedung && inGedung.value) || 'Gedung';
+
+      document.getElementById('prev-kode').textContent = ((inKode && inKode.value) || 'KODE').toUpperCase();
+      document.getElementById('prev-nama').textContent = (inNama && inNama.value) || 'Nama Ruangan';
+      document.getElementById('prev-gedung').textContent = `${gedungLabel} · Kapasitas ${(inKap && inKap.value) || 0} orang`;
+      document.getElementById('prev-deskripsi').textContent = (inDesc && inDesc.value) || 'Belum ada deskripsi ruangan.';
+
+      const prevStatus = document.getElementById('prev-status');
+      const statusVal = inStatus ? inStatus.value : 'aktif';
+      if (statusVal === 'perawatan') {
+        prevStatus.textContent = 'Status: Perawatan';
+        prevStatus.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+      } else {
+        prevStatus.textContent = 'Status: Aktif';
+        prevStatus.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+      }
+
+      const activeFacs = Array.from(facChecks).filter((c) => c.checked).map((c) => c.value);
+      const wrap = document.getElementById('prev-fasilitas');
+      wrap.innerHTML = activeFacs.length
+        ? activeFacs.map((f) => `<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">${f}</span>`).join('')
+        : '<span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Tanpa fasilitas khusus</span>';
+    }
+
+    [inGedung, inKode, inNama, inKap, inStatus, inDesc].forEach((el) => el && el.addEventListener('input', updatePreview));
+    if (inGedung) inGedung.addEventListener('change', updatePreview);
+    if (inStatus) inStatus.addEventListener('change', updatePreview);
+    facChecks.forEach((c) => c.addEventListener('change', updatePreview));
+    updatePreview();
+  </script>
+</body></html>
