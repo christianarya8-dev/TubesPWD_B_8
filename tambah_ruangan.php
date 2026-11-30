@@ -1,177 +1,198 @@
 <?php
-require_once __DIR__ . "/config/admin_guard.php";
+session_start();
+require_once __DIR__ . "/config/database.php";
 
-function aman($teks) {
-    return htmlspecialchars((string)$teks, ENT_QUOTES, "UTF-8");
+if (!isset($_SESSION["id_pengguna"])) {
+    header("Location: login.php");
+    exit;
+}
+
+if (($_SESSION["peran"] ?? "") !== "admin") {
+    http_response_code(403);
+    exit("Akses ditolak. Halaman khusus admin.");
+}
+
+if (empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+function aman($nilai) {
+    return htmlspecialchars(
+        (string)$nilai,
+        ENT_QUOTES,
+        "UTF-8"
+    );
 }
 
 $pesan = "";
-$berhasil = false;
+$tipePesan = "sukses";
 
-// Nilai awal form agar tidak hilang jika submit gagal
-$gedungLama = 0;
-$kodeLama = "";
-$namaLama = "";
-$kapasitasLama = "";
-$deskripsiLama = "";
-$fasilitasLama = [];
+$daftarGedung = $koneksi->query(
+    "SELECT id_gedung, nama_gedung
+     FROM gedung
+     ORDER BY nama_gedung ASC"
+)->fetchAll(PDO::FETCH_ASSOC);
 
-// Mengambil daftar gedung
-$queryGedung = $koneksi->query(
-    "SELECT id_gedung, nama_gedung FROM gedung ORDER BY nama_gedung"
-);
-$daftarGedung = $queryGedung->fetchAll(PDO::FETCH_ASSOC);
+$pilihanFasilitas = [
+    "AC",
+    "WiFi",
+    "Proyektor",
+    "Whiteboard",
+    "Sound System"
+];
 
-// Mengambil daftar fasilitas
-$queryFasilitas = $koneksi->query(
-    "SELECT id_fasilitas, nama_fasilitas FROM fasilitas ORDER BY nama_fasilitas"
-);
-$daftarFasilitas = $queryFasilitas->fetchAll(PDO::FETCH_ASSOC);
+$valGedung = (int)($daftarGedung[0]["id_gedung"] ?? 0);
+$valKode = "";
+$valNama = "";
+$valKapasitas = "";
+$valDeskripsi = "";
+$valFasilitas = [];
 
-// Memproses form
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
     $token = $_POST["csrf_token"] ?? "";
 
-    if (!is_string($token)) {
+    if (!is_string($token) || !hash_equals($_SESSION["csrf_token"], $token)) {
         http_response_code(403);
         exit("Permintaan tidak valid.");
     }
 
-    if (!hash_equals($_SESSION["csrf_token"], $token)) {
-        http_response_code(403);
-        exit("Permintaan tidak valid.");
+    $valGedung = (int)($_POST["id_gedung"] ?? 0);
+    $valKode = strtoupper(trim($_POST["kode_ruangan"] ?? ""));
+    $valNama = trim($_POST["nama_ruangan"] ?? "");
+    $valKapasitas = trim($_POST["kapasitas"] ?? "");
+    $valDeskripsi = trim($_POST["deskripsi"] ?? "");
+    $rawFasilitas = $_POST["fasilitas"] ?? [];
+
+    if (is_array($rawFasilitas)) {
+        $valFasilitas = array_values(array_intersect($pilihanFasilitas, $rawFasilitas));
     }
 
-    $idGedung = filter_input(INPUT_POST, "id_gedung", FILTER_VALIDATE_INT);
-    $kode = trim($_POST["kode_ruangan"] ?? "");
-    $nama = trim($_POST["nama_ruangan"] ?? "");
-    $kapasitas = filter_input(INPUT_POST, "kapasitas", FILTER_VALIDATE_INT);
-    $deskripsi = trim($_POST["deskripsi"] ?? "");
+    $kapasitasInt = filter_var($valKapasitas, FILTER_VALIDATE_INT);
 
-    // Ambil dan sanitasi ID fasilitas yang dicentang
-    $fasilitasDipilih = [];
-    if (isset($_POST["fasilitas"]) && is_array($_POST["fasilitas"])) {
-        foreach ($_POST["fasilitas"] as $idFas) {
-            $idFasValid = filter_var($idFas, FILTER_VALIDATE_INT);
-            if ($idFasValid && $idFasValid > 0) {
-                $fasilitasDipilih[] = $idFasValid;
-            }
+    $gedungValid = false;
+    foreach ($daftarGedung as $g) {
+        if ((int)$g["id_gedung"] === $valGedung) {
+            $gedungValid = true;
+            break;
         }
-        $fasilitasDipilih = array_values(array_unique($fasilitasDipilih));
     }
 
-    // Simpan input sementara
-    $gedungLama = $idGedung ? (int)$idGedung : 0;
-    $kodeLama = $kode;
-    $namaLama = $nama;
-    $kapasitasLama = (string)($_POST["kapasitas"] ?? "");
-    $deskripsiLama = $deskripsi;
-    $fasilitasLama = $fasilitasDipilih;
-
-    if (!$idGedung) {
-        $pesan = "Gedung wajib dipilih.";
-    } elseif ($kode === "") {
-        $pesan = "Kode ruangan wajib diisi.";
-    } elseif ($nama === "") {
-        $pesan = "Nama ruangan wajib diisi.";
-    } elseif (!$kapasitas) {
-        $pesan = "Kapasitas ruangan tidak valid.";
-    } elseif ($kapasitas < 1) {
+    if (!$gedungValid) {
+        $pesan = "Gedung yang dipilih tidak valid.";
+        $tipePesan = "error";
+    } elseif ($valKode === "" || strlen($valKode) > 30) {
+        $pesan = "Kode ruangan wajib diisi (maksimal 30 karakter).";
+        $tipePesan = "error";
+    } elseif ($valNama === "" || strlen($valNama) > 100) {
+        $pesan = "Nama ruangan wajib diisi (maksimal 100 karakter).";
+        $tipePesan = "error";
+    } elseif ($kapasitasInt === false || $kapasitasInt < 1) {
         $pesan = "Kapasitas ruangan minimal 1 orang.";
+        $tipePesan = "error";
+    } elseif (strlen($valDeskripsi) > 1000) {
+        $pesan = "Deskripsi maksimal 1000 karakter.";
+        $tipePesan = "error";
     } else {
         try {
+            $cekKode = $koneksi->prepare(
+                "SELECT COUNT(*)
+                 FROM ruangan
+                 WHERE UPPER(kode_ruangan) = ?"
+            );
+            $cekKode->execute([$valKode]);
+
+            if ((int)$cekKode->fetchColumn() > 0) {
+                throw new RuntimeException("Kode ruangan sudah terdaftar.");
+            }
+
             $koneksi->beginTransaction();
 
-            // 1. Simpan data utama ruangan
-            $sql = "INSERT INTO ruangan
-                    (id_gedung, kode_ruangan, nama_ruangan,
-                     kapasitas, deskripsi)
-                    VALUES (:gedung, :kode, :nama, :kapasitas, :deskripsi)";
-
-            $stmt = $koneksi->prepare($sql);
-            $stmt->execute([
-                ":gedung" => $idGedung,
-                ":kode" => $kode,
-                ":nama" => $nama,
-                ":kapasitas" => $kapasitas,
-                ":deskripsi" => $deskripsi
+            $insertRuangan = $koneksi->prepare(
+                "INSERT INTO ruangan (
+                    id_gedung,
+                    kode_ruangan,
+                    nama_ruangan,
+                    kapasitas,
+                    deskripsi,
+                    status_ruangan
+                 ) VALUES (?, ?, ?, ?, ?, 'aktif')"
+            );
+            $insertRuangan->execute([
+                $valGedung,
+                $valKode,
+                $valNama,
+                $kapasitasInt,
+                $valDeskripsi
             ]);
 
             $idRuanganBaru = (int)$koneksi->lastInsertId();
 
-            // 2. Simpan relasi fasilitas yang dipilih (jika ada)
-            if (!empty($fasilitasDipilih)) {
-                $sqlFasilitas = "INSERT INTO fasilitas_ruangan (id_ruangan, id_fasilitas)
-                                 VALUES (:ruangan, :fasilitas)";
-                $stmtFasilitas = $koneksi->prepare($sqlFasilitas);
+            // Simpan fasilitas jika tabel fasilitas tersedia
+            if (!empty($valFasilitas)) {
+                $stmtCekFas = $koneksi->prepare(
+                    "SELECT id_fasilitas
+                     FROM fasilitas
+                     WHERE nama_fasilitas = ?
+                     LIMIT 1"
+                );
+                $stmtInsRel = $koneksi->prepare(
+                    "INSERT IGNORE INTO ruangan_fasilitas (id_ruangan, id_fasilitas)
+                     VALUES (?, ?)"
+                );
 
-                foreach ($fasilitasDipilih as $idFasItem) {
-                    $stmtFasilitas->execute([
-                        ":ruangan" => $idRuanganBaru,
-                        ":fasilitas" => $idFasItem
-                    ]);
+                foreach ($valFasilitas as $namaFas) {
+                    $stmtCekFas->execute([$namaFas]);
+                    $idFas = $stmtCekFas->fetchColumn();
+                    if ($idFas) {
+                        $stmtInsRel->execute([$idRuanganBaru, (int)$idFas]);
+                    }
                 }
             }
 
             $koneksi->commit();
 
-            $pesan = "Ruangan berhasil ditambahkan!";
-            $berhasil = true;
-
-            // Kosongkan input setelah berhasil tersimpan
-            $gedungLama = 0;
-            $kodeLama = "";
-            $namaLama = "";
-            $kapasitasLama = "";
-            $deskripsiLama = "";
-            $fasilitasLama = [];
-
-        } catch (PDOException $e) {
+            header("Location: daftar_ruangan.php?berhasil=tambah");
+            exit;
+        } catch (RuntimeException $e) {
             if ($koneksi->inTransaction()) {
                 $koneksi->rollBack();
             }
-
-            if ($e->getCode() === "23000") {
-                $pesan = "Kode ruangan sudah digunakan atau gedung/fasilitas tidak valid.";
-            } else {
-                error_log($e->getMessage());
-                $pesan = "Terjadi kesalahan saat menyimpan data.";
+            $pesan = $e->getMessage();
+            $tipePesan = "error";
+        } catch (Throwable $e) {
+            if ($koneksi->inTransaction()) {
+                $koneksi->rollBack();
             }
+            error_log($e->getMessage());
+            $pesan = "Gagal menyimpan ruangan baru.";
+            $tipePesan = "error";
         }
     }
 }
 
-// Susun daftar opsi dropdown gedung
 $opsiGedungHtml = "";
-foreach ($daftarGedung as $gedung) {
-    $idGedungItem = (int)$gedung["id_gedung"];
-    $namaGedungItem = aman($gedung["nama_gedung"]);
-    $selectedAttr = ($idGedungItem === $gedungLama) ? ' selected="selected"' : "";
-
-    $opsiGedungHtml .= '<option value="' . $idGedungItem . '"' . $selectedAttr . '>'
-        . $namaGedungItem
-        . "</option>\n";
-}
-
-// Susun daftar checkbox fasilitas (valid XHTML)
-$daftarFasilitasHtml = "";
-if (empty($daftarFasilitas)) {
-    $daftarFasilitasHtml = '<p class="teks-kosong">Belum ada data fasilitas tersedia.</p>';
+if (empty($daftarGedung)) {
+    $opsiGedungHtml = '<option value="">Belum ada data gedung</option>';
 } else {
-    foreach ($daftarFasilitas as $fasilitas) {
-        $idFasItem = (int)$fasilitas["id_fasilitas"];
-        $namaFasItem = aman($fasilitas["nama_fasilitas"]);
-        $checkedAttr = in_array($idFasItem, $fasilitasLama, true) ? ' checked="checked"' : "";
-
-        $daftarFasilitasHtml .= '<label class="item-checkbox">'
-            . '<input type="checkbox" name="fasilitas[]" value="' . $idFasItem . '"' . $checkedAttr . ' /> '
-            . $namaFasItem
-            . "</label>\n";
+    foreach ($daftarGedung as $g) {
+        $idG = (int)$g["id_gedung"];
+        $namaG = aman($g["nama_gedung"]);
+        $selected = ($idG === $valGedung) ? ' selected="selected"' : "";
+        $opsiGedungHtml .= '<option value="' . $idG . '" data-nama-gedung="' . $namaG . '"' . $selected . '>' . $namaG . '</option>';
     }
 }
 
-// Muat template HTML
+$fasilitasHtml = "";
+foreach ($pilihanFasilitas as $fas) {
+    $fasAman = aman($fas);
+    $checked = in_array($fas, $valFasilitas, true) ? ' checked="checked"' : "";
+    $fasilitasHtml .= '
+        <label class="cursor-pointer">
+            <input type="checkbox" name="fasilitas[]" value="' . $fasAman . '" class="fac-check sr-only peer"' . $checked . '>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary transition-colors duration-state-change">' . $fasAman . '</span>
+        </label>';
+}
+
 $html = file_get_contents(__DIR__ . "/tambah_ruangan.xhtml");
 
 if ($html === false) {
@@ -179,24 +200,24 @@ if ($html === false) {
     exit("Template tambah ruangan tidak ditemukan.");
 }
 
-// Tampilkan atau hapus blok pesan notifikasi
 if ($pesan !== "") {
     $html = str_replace(["<!-- PESAN_START -->", "<!-- PESAN_END -->"], "", $html);
 } else {
     $html = preg_replace('/<!-- PESAN_START -->.*?<!-- PESAN_END -->/s', "", $html);
 }
 
-// Isi placeholder ke template HTML
 $html = strtr($html, [
-    "{{PESAN}}" => aman($pesan),
-    "{{KELAS_PESAN}}" => $berhasil ? "sukses" : "error",
-    "{{CSRF_TOKEN}}" => aman($_SESSION["csrf_token"]),
-    "{{OPSI_GEDUNG}}" => $opsiGedungHtml,
-    "{{KODE_LAMA}}" => aman($kodeLama),
-    "{{NAMA_LAMA}}" => aman($namaLama),
-    "{{KAPASITAS_LAMA}}" => aman($kapasitasLama),
-    "{{DESKRIPSI_LAMA}}" => aman($deskripsiLama),
-    "{{DAFTAR_FASILITAS}}" => $daftarFasilitasHtml
+    "{{CSRF_TOKEN}}"      => aman($_SESSION["csrf_token"]),
+    "{{PESAN}}"           => aman($pesan),
+    "{{KELAS_PESAN}}"     => $tipePesan === "error"
+        ? "bg-error-container text-on-error-container border border-error/30"
+        : "bg-success-container text-on-success-container border border-success/30",
+    "{{OPSI_GEDUNG}}"     => $opsiGedungHtml,
+    "{{VAL_KODE}}"        => aman($valKode),
+    "{{VAL_KAPASITAS}}"   => aman($valKapasitas),
+    "{{VAL_NAMA}}"        => aman($valNama),
+    "{{VAL_DESKRIPSI}}"   => aman($valDeskripsi),
+    "{{DAFTAR_FASILITAS}}"=> $fasilitasHtml
 ]);
 
 echo $html;

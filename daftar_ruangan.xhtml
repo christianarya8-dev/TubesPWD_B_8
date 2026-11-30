@@ -118,22 +118,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-background text-on-background font-body antialiased">
   <div class="min-h-screen flex flex-col">
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+     <header class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex flex-col">
           <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lihat Ruangan</h1>
           <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Daftar ruangan dan fasilitas kampus yang tersedia</p>
         </div>
         <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="dashboard.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Dashboard</span>
+          </a>
           <!-- ADMIN_START -->
           <a href="tambah_ruangan.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
             <span>Tambah Ruangan</span>
           </a>
           <!-- ADMIN_END -->
-          <a href="dashboard.php" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-            <span data-design-text-token="label-lg">Kembali ke Dashboard</span>
-          </a>
         </div>
       </header>
 
