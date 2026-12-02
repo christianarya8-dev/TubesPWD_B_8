@@ -1,321 +1,430 @@
 :root {
-  --ink: #0a0a0a;
-  --ink-soft: #262626;
-  --paper: #ffffff;
-  --bg-app: #f4f4f4;
-  --bg-subtle: #fafafa;
-  --bg-hover: #efefef;
-  --border-color: #e2e2e2;
-  --border-strong: #bdbdbd;
-  --text-main: #171717;
-  --text-secondary: #6b6b6b;
+  --primary: #00236F;
+  --on-primary: #FFFFFF;
+  --primary-container: #DCE1FF;
+  --on-primary-container: #00164E;
+  --background: #FAF8FF;
+  --on-background: #1A1B21;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #F4F3FA;
+  --surface-container: #EEEDF4;
+  --on-surface: #1A1B21;
+  --on-surface-variant: #444651;
+  --outline: #757682;
+  --outline-variant: #C5C5D3;
 
-  --danger: #dc2626;
-  --success: #16a34a;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
 
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --shadow-card:
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 8px 16px -6px rgba(0, 0, 0, 0.10),
-    0 24px 48px -16px rgba(0, 0, 0, 0.16);
-  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-lift: 0 12px 24px -10px rgba(0, 0, 0, 0.35);
-  --transition-smooth: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section: 40px;
+
+  --font-headline: 'Red Hat Text', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'Spline Sans Mono', monospace;
 }
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* 
-   DASAR HALAMAN */
-body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-app);
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.09) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  margin: 0;
-  padding: 50px 16px;
-  color: var(--text-main);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  line-height: 1.55;
+html, body {
+  height: 100%;
+  background-color: var(--background);
+  color: var(--on-background);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
-a:focus-visible,
-button:focus-visible,
-.opsi-peran:has(input:focus-visible) {
-  outline: 3px solid rgba(10, 10, 10, 0.4);
-  outline-offset: 3px;
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
 }
 
-/*
-   KOTAK UTAMA */
-.kotak {
-  max-width: 420px;
-  width: 100%;
-  margin: auto;
-  background: var(--paper);
-  padding: 40px 32px 34px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  border: 1px solid var(--border-color);
-  border-top: 6px solid var(--ink);
-  animation: kotakMasuk 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Grid Utama: 2 Kolom Seimbang */
+.page-grid {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
 }
 
-@keyframes kotakMasuk {
-  from { opacity: 0; transform: translateY(14px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@media (min-width: 768px) {
+  .page-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-/* Judul di tengah, garis aksen pendek ikut di tengah */
-h1 {
-  color: var(--ink);
-  text-align: center;
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 1.65rem;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.8px;
+/* Kolom Kiri */
+.auth-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--gutter-lg);
+  background-color: var(--surface-container-lowest);
+  min-height: 100vh;
 }
 
-h1::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 4px;
-  margin: 16px auto 0;
-  background: var(--ink);
-  border-radius: 4px;
+@media (min-width: 768px) {
+  .auth-section {
+    padding: var(--section);
+  }
 }
 
-h2 {
-  color: var(--text-secondary);
-  text-align: center;
-  font-size: 0.92rem;
-  font-weight: 600;
-  margin-top: 14px;
-  margin-bottom: 26px;
+/* Header Brand */
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* 
-   PEMILIH PERAN (MAHASISWA / ADMIN) */
-.label-peran {
-  display: block;
-  margin-bottom: 8px;
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-default);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  line-height: 22px;
   font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
-.pilih-peran {
+.brand-subtitle {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+/* Area Form */
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: var(--gutter-xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+}
+
+.form-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-title {
+  font-family: var(--font-headline);
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.page-desc {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--on-surface-variant);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.link-sm {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.link-sm:hover,
+.link-inline:hover {
+  text-decoration: underline;
+}
+
+/* Pilihan Peran */
+.role-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-bottom: 6px;
 }
 
-.opsi-peran {
+.role-option {
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.role-card {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--transition-smooth);
+  padding: 10px 12px;
+  border-radius: var(--radius-default);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 120ms ease-out;
 }
 
-.opsi-peran:hover {
-  background: var(--paper);
-  border-color: var(--ink);
-  color: var(--ink);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
+.role-card .material-symbols-outlined {
+  font-size: 17px;
 }
 
-.opsi-peran input[type="radio"] {
-  width: auto;
-  margin: 0;
-  accent-color: var(--ink);
-  cursor: pointer;
+.role-option input:checked + .role-card {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
 }
 
-/* Peran terpilih = hitam penuh, sama seperti menu admin */
-.opsi-peran:has(input:checked) {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-  box-shadow: var(--shadow-btn);
+/* Input Text */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.opsi-peran:has(input:checked):hover {
-  background-color: var(--ink-soft);
-  border-color: var(--ink-soft);
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  color: var(--outline);
+  font-size: 18px;
+  pointer-events: none;
 }
 
-.opsi-peran:has(input:checked) input[type="radio"] {
-  accent-color: var(--paper);
-}
-
-/* 
-   FORM & INPUT */
-label {
-  display: block;
-  margin-top: 18px;
-  margin-bottom: 6px;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--ink);
-}
-
-input {
+.text-input {
   width: 100%;
-  padding: 12px 14px;
-  margin-top: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-  font-family: inherit;
-  color: var(--text-main);
-  background-color: var(--bg-subtle);
-  transition: var(--transition-smooth);
+  padding: 11px 14px 11px 40px;
+  border-radius: var(--radius-default);
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--on-surface);
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
 }
 
-input::placeholder {
-  color: var(--text-secondary);
-  opacity: 0.7;
+.text-input.has-right-btn {
+  padding-right: 42px;
 }
 
-input:hover {
-  border-color: var(--ink-soft);
-}
-
-input:focus {
+.text-input:focus {
   outline: none;
-  border-color: var(--ink);
-  background-color: var(--paper);
-  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.14);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 35, 111, 0.15);
 }
 
-input:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* 
-   TOMBOL LOGIN (HITAM PENUH) */
-button {
-  width: 100%;
-  padding: 13px 26px;
-  margin-top: 28px;
-  background: var(--ink);
-  color: var(--paper);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  font-size: 0.92rem;
-  font-family: inherit;
-  letter-spacing: 0.1px;
+.toggle-pwd-btn {
+  position: absolute;
+  right: 10px;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: var(--outline);
   cursor: pointer;
-  box-shadow: var(--shadow-btn);
-  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-button:hover {
-  background: var(--ink-soft);
-  border-color: var(--ink-soft);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
+.toggle-pwd-btn:hover {
+  color: var(--on-surface);
 }
 
-button:active {
-  transform: translateY(1px);
-  box-shadow: none;
+/* Tombol Submit */
+.btn-primary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  margin-top: 4px;
+  border: none;
+  border-radius: var(--radius-default);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
 }
 
-/* 
-   PESAN NOTIFIKASI */
-.pesan {
-  padding: 13px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 18px;
+.btn-primary:hover {
+  background-color: var(--on-primary-container);
 }
 
-.pesan.error {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-  border-left: 6px solid var(--danger);
+.btn-primary .material-symbols-outlined {
+  font-size: 17px;
 }
 
-.pesan.sukses {
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-  border-left: 6px solid var(--success);
-}
-
-/* 
-   TAUTAN BAWAH */
-.bawah {
+.register-prompt {
+  font-size: 14px;
+  color: var(--on-surface-variant);
   text-align: center;
-  margin-top: 26px;
-  margin-bottom: 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
 }
 
-.bawah a {
-  color: var(--ink);
+.link-inline {
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Footer */
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--gutter-md);
+}
+
+.footer-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.footer-version {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+/* Kolom Kanan: Gambar & Kartu Info */
+.visual-aside {
+  display: none;
+  position: relative;
+  background-color: var(--surface-container);
+  padding: var(--gutter-xl);
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .visual-aside {
+    display: flex;
+  }
+}
+
+.aside-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-card {
+  position: relative;
+  z-index: 10;
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge .material-symbols-outlined {
+  font-size: 15px;
+}
+
+.card-title {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  line-height: 24px;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--border-strong);
-  transition: var(--transition-smooth);
+  color: var(--on-surface);
 }
 
-.bawah a:hover {
-  text-decoration-color: var(--ink);
-}
-
-/* 
-   RESPONSIF */
-@media (max-width: 600px) {
-  body {
-    padding: 20px 12px;
-    align-items: flex-start;
-  }
-
-  .kotak {
-    padding: 30px 22px 28px;
-  }
-
-  h1 {
-    font-size: 1.45rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
+.card-desc {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--on-surface-variant);
 }
