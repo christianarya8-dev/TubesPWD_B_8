@@ -428,3 +428,27 @@ html, body {
   line-height: 21px;
   color: var(--on-surface-variant);
 }
+
+/* Alert Notifikasi */
+.alert-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-default);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.alert-box.error {
+  background-color: #FFDAD6;
+  color: #93000A;
+  border: 1px solid #BA1A1A;
+}
+
+.alert-box.sukses {
+  background-color: #DCFCE7;
+  color: #14532D;
+  border: 1px solid #15803D;
+}

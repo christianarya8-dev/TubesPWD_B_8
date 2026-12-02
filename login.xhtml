@@ -1,29 +1,27 @@
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login — CampusSpace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
-  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="CSS/login.css" />
 </head>
 <body>
   <div class="page-grid">
 
-    <!-- Kiri: Form Login -->
-    <main class="auth-section">
-      <header class="brand-header">
+    <!-- Kolom Kiri: Form Login -->
+    <div class="auth-section">
+      <div class="brand-header">
         <span class="brand-icon">
-          <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+          <span class="material-symbols-outlined">domain</span>
         </span>
         <div class="brand-info">
           <span class="brand-title">CampusSpace</span>
           <span class="brand-subtitle">Sistem Peminjaman Ruangan Kampus</span>
         </div>
-      </header>
+      </div>
 
       <div class="form-wrapper">
         <div class="form-heading-group">
@@ -33,98 +31,106 @@
           </p>
         </div>
 
-        <form class="login-form" onsubmit="return false;">
+        <!-- PESAN_START -->
+        <div class="alert-box {{KELAS_PESAN}}">
+          <span class="material-symbols-outlined">info</span>
+          <span>{{PESAN}}</span>
+        </div>
+        <!-- PESAN_END -->
+
+        <form class="login-form" action="login.php" method="post">
+          <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
+
           <!-- Pilihan Peran -->
           <div class="field-group">
             <span class="field-label">Masuk Sebagai</span>
-            <div class="role-grid" role="radiogroup" aria-label="Peran Pengguna">
+            <div class="role-grid">
               <label class="role-option">
-                <input type="radio" name="peran" value="mahasiswa" checked class="sr-only">
-                <div class="role-card">
-                  <span class="material-symbols-outlined" aria-hidden="true">school</span>
+                <input type="radio" name="peran" value="mahasiswa" {{CHECKED_MAHASISWA}} class="sr-only" />
+                <span class="role-card">
+                  <span class="material-symbols-outlined">school</span>
                   <span>Mahasiswa / Dosen</span>
-                </div>
+                </span>
               </label>
               <label class="role-option">
-                <input type="radio" name="peran" value="admin" class="sr-only">
-                <div class="role-card">
-                  <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+                <input type="radio" name="peran" value="admin" {{CHECKED_ADMIN}} class="sr-only" />
+                <span class="role-card">
+                  <span class="material-symbols-outlined">admin_panel_settings</span>
                   <span>Admin</span>
-                </div>
+                </span>
               </label>
             </div>
           </div>
 
           <!-- Input Email -->
-          <label class="field-group">
-            <span class="field-label">Email</span>
+          <div class="field-group">
+            <label for="email-input" class="field-label">Email</label>
             <div class="input-wrapper">
-              <span class="material-symbols-outlined input-icon-left" aria-hidden="true">mail</span>
+              <span class="material-symbols-outlined input-icon-left">mail</span>
               <input
-                type="email"
+                id="email-input"
+                type="text"
                 name="email"
                 placeholder="nadia.kusuma@kampus.ac.id"
-                value="nadia.kusuma@kampus.ac.id"
-                inputmode="email"
-                required
+                value="{{EMAIL_LAMA}}"
+                required="required"
                 class="text-input"
-              >
+              />
             </div>
-          </label>
+          </div>
 
           <!-- Input Password -->
-          <label class="field-group">
+          <div class="field-group">
             <div class="label-row">
-              <span class="field-label">Password</span>
+              <label for="password-input" class="field-label">Password</label>
               <a href="#" class="link-sm">Lupa password?</a>
             </div>
             <div class="input-wrapper">
-              <span class="material-symbols-outlined input-icon-left" aria-hidden="true">lock</span>
+              <span class="material-symbols-outlined input-icon-left">lock</span>
               <input
                 id="password-input"
                 type="password"
                 name="kata_sandi"
-                value="••••••••••"
-                autocomplete="current-password"
-                required
+                placeholder="Masukkan password"
+                required="required"
                 class="text-input has-right-btn"
-              >
-              <button type="button" id="toggle-password" aria-label="Tampilkan password" class="toggle-pwd-btn">
-                <span class="material-symbols-outlined" id="toggle-icon" aria-hidden="true">visibility</span>
+              />
+              <button type="button" id="toggle-password" class="toggle-pwd-btn">
+                <span class="material-symbols-outlined" id="toggle-icon">visibility</span>
               </button>
             </div>
-          </label>
+          </div>
 
           <!-- Tombol Masuk -->
           <button type="submit" class="btn-primary">
             <span>Masuk ke CampusSpace</span>
-            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
           </button>
         </form>
 
         <p class="register-prompt">
           Belum punya akun?
-          <a href="#" class="link-inline">Daftar di sini</a>
+          <a href="register.php" class="link-inline">Daftar di sini</a>
         </p>
       </div>
 
-      <footer class="auth-footer">
+      <div class="auth-footer">
         <span class="footer-text">CampusSpace · Layanan Fasilitas Akademik</span>
         <span class="footer-version">v2.4</span>
-      </footer>
-    </main>
+      </div>
+    </div>
 
-    <!-- Kanan: Visual Kampus -->
-    <aside class="visual-aside">
+    <!-- Kolom Kanan: Visual Kampus -->
+    <div class="visual-aside">
       <img
-        src="https://lh3.googleusercontent.com/aida/ALJJyrC0HQz3FlX-eoUlAsY319QvkFMdrYHRZtunn_jEnD_u2N0BtWnI4ExPBnK2UgHSn6CO6x-oto5oePRoCWGh7Fb5lmPTeuGUjlDYr4gd0W7o5sZp0-WEDG34d9Wd7wZq3lRgxxz0QaVnLjXz2voD8EsBPdegettEeOQhtKIxwaZKowskB0B0xzb-K6uC0nnWfwXjQ2BHW-bmOFKrPsaxZg2Qws8uLm72sk3DI3aGy2-MWei-guI64J9o"
+        src="images/campus_atrium_foto_login.jpeg"
         alt="Atrium dan ruang belajar modern kampus dengan pencahayaan alami"
         class="aside-bg-img"
-      >
+      />
       <div class="info-card">
         <div class="badge-row">
           <span class="status-badge">
-            <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+            <span class="material-symbols-outlined">apartment</span>
             <span>3 Gedung · 24 Ruangan Aktif</span>
           </span>
         </div>
@@ -133,21 +139,22 @@
           Cek kapasitas serta fasilitas ruangan secara langsung, ajukan peminjaman, dan pantau status persetujuan admin tanpa antre berkas fisik.
         </p>
       </div>
-    </aside>
+    </div>
 
   </div>
 
-  <script>
-    const toggleBtn = document.getElementById('toggle-password');
-    const pwdInput = document.getElementById('password-input');
-    const toggleIcon = document.getElementById('toggle-icon');
+  <script type="text/javascript" src="JS/auth.js"></script>
+  <script type="text/javascript">
+    var toggleBtn = document.getElementById('toggle-password');
+    var pwdInput = document.getElementById('password-input');
+    var toggleIcon = document.getElementById('toggle-icon');
 
     if (toggleBtn && pwdInput && toggleIcon) {
-      toggleBtn.addEventListener('click', () => {
-        const isPwd = pwdInput.type === 'password';
+      toggleBtn.onclick = function() {
+        var isPwd = pwdInput.type === 'password';
         pwdInput.type = isPwd ? 'text' : 'password';
         toggleIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
-      });
+      };
     }
   </script>
 </body>
