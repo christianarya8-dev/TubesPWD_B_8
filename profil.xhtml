@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profil Saya — CampusSpace</title>
+  <title>Profil {{PERAN}} — CampusSpace</title>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="CSS/profil.css" />
@@ -34,32 +34,29 @@
         </div>
         <!-- PESAN_END -->
 
-        <!-- Kartu Ringkasan Identitas & Foto Profil -->
-        <section class="identity-card">
-          <div class="identity-left">
-            <div id="avatar-preview-wrap" class="avatar-wrap">
-              <img
-                id="avatar-preview-img"
-                src="{{FOTO_PROFIL}}"
-                alt="Foto profil {{NAMA_LENGKAP}}"
-                class="avatar-img"
-              />
+        <!-- Kartu Ringkasan Identitas & Unggah Foto -->
+        <section class="profile-banner-card">
+          <div class="profile-identity">
+            <div id="avatar-preview-wrap" class="avatar-wrapper">
+              <span id="avatar-fallback-icon" class="material-symbols-outlined avatar-icon">person</span>
+              <img id="avatar-preview-img" src="{{FOTO_PROFIL}}" alt="Foto profil {{NAMA_LENGKAP}}" class="avatar-img hidden" />
             </div>
-            <div class="identity-info">
+            <div class="identity-details">
               <div class="identity-name-row">
                 <h2 class="identity-name">{{NAMA_LENGKAP}}</h2>
-                <span class="role-badge">{{PERAN}}</span>
+                <span class="role-badge">Akun Pengguna</span>
               </div>
-              <p class="identity-desc">{{DESKRIPSI_PERAN}} · {{EMAIL}}</p>
+              <p class="identity-desc">{{DESKRIPSI_PERAN}}</p>
+              <p id="selected-file-label" class="selected-file-hint hidden"></p>
             </div>
           </div>
 
-          <div class="identity-actions">
-            <label for="avatar-upload" class="btn-outline cursor-pointer">
+          <div class="banner-actions">
+            <label for="avatar-upload" class="btn-outline upload-btn">
               <span class="material-symbols-outlined">upload</span>
               <span>Unggah Foto</span>
             </label>
-            <button id="avatar-reset-btn" type="button" class="btn-danger-outline hidden">
+            <button id="avatar-reset-btn" type="button" class="btn-cancel-upload hidden">
               <span class="material-symbols-outlined">close</span>
               <span>Batal Pilih</span>
             </button>
@@ -70,17 +67,17 @@
           </div>
         </section>
 
-        <!-- Grid Informasi Akun & Keamanan -->
-        <div class="content-grid">
+        <!-- Grid 2 Kolom: Informasi Akun (Kiri) & Keamanan + Sesi (Kanan) -->
+        <div class="profile-grid">
 
-          <!-- Kolom Kiri: Form Informasi Akun + Upload Foto -->
-          <section class="card-panel main-col">
-            <div class="panel-header">
-              <h3 class="panel-title">Informasi Akun</h3>
-              <p class="panel-desc">Lengkapi atau perbarui data identitas dan foto profil Anda.</p>
+          <!-- Kolom Kiri: Form Informasi Akun -->
+          <section class="card-panel left-col">
+            <div class="card-header">
+              <h3 class="card-title">Informasi Akun</h3>
+              <p class="card-subtitle">Lengkapi atau perbarui data identitas mahasiswa Anda.</p>
             </div>
 
-            <form class="form-stack" action="profil.php" method="post" enctype="multipart/form-data">
+            <form id="form-profil" action="profil.php" method="post" enctype="multipart/form-data" class="form-stack">
               <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
               <input type="hidden" name="aksi" value="update_profil" />
               <input
@@ -93,9 +90,9 @@
 
               <div class="two-col-grid">
                 <div class="field-group">
-                  <label for="prof-nama" class="field-label">Nama Lengkap</label>
+                  <label for="input-nama" class="field-label">Nama Lengkap</label>
                   <input
-                    id="prof-nama"
+                    id="input-nama"
                     type="text"
                     name="nama_lengkap"
                     maxlength="100"
@@ -107,13 +104,13 @@
                 </div>
 
                 <div class="field-group">
-                  <label for="prof-nim" class="field-label">NIM / Nomor Identitas</label>
+                  <label for="input-identitas" class="field-label">NIM</label>
                   <input
-                    id="prof-nim"
+                    id="input-identitas"
                     type="text"
                     name="nomor_identitas"
                     maxlength="30"
-                    placeholder="Masukkan NIM atau NIP"
+                    placeholder="Masukkan NIM"
                     value="{{NOMOR_IDENTITAS}}"
                     class="form-control font-mono"
                   />
@@ -121,32 +118,46 @@
               </div>
 
               <div class="field-group">
-                <label for="prof-email" class="field-label">Email Kampus</label>
+                <label for="input-email" class="field-label">Email Kampus</label>
                 <input
-                  id="prof-email"
-                  type="text"
+                  id="input-email"
+                  type="email"
                   value="{{EMAIL}}"
+                  placeholder="contoh@mahasiswa.ac.id"
                   readonly="readonly"
                   class="form-control readonly-input"
                 />
-                <span class="field-hint">Email terdaftar tidak dapat diubah.</span>
               </div>
 
-              <div class="field-group">
-                <label for="prof-telp" class="field-label">Nomor Telepon</label>
-                <input
-                  id="prof-telp"
-                  type="text"
-                  name="no_telepon"
-                  maxlength="20"
-                  placeholder="08xx-xxxx-xxxx"
-                  value="{{NO_TELEPON}}"
-                  class="form-control tabular-nums"
-                />
+              <div class="two-col-grid">
+                <div class="field-group">
+                  <label for="input-telepon" class="field-label">Nomor Telepon</label>
+                  <input
+                    id="input-telepon"
+                    type="tel"
+                    name="no_telepon"
+                    maxlength="20"
+                    placeholder="08xx-xxxx-xxxx"
+                    value="{{NO_TELEPON}}"
+                    class="form-control tabular-nums"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="input-prodi" class="field-label">Program Studi</label>
+                  <input
+                    id="input-prodi"
+                    type="text"
+                    name="program_studi"
+                    maxlength="80"
+                    placeholder="Contoh: Informatika"
+                    class="form-control"
+                  />
+                </div>
               </div>
 
               <div class="form-actions">
-                <button type="reset" id="form-reset-btn" class="btn-secondary">
+                <button type="reset" id="btn-reset-profil" class="btn-outline">
                   <span>Atur Ulang</span>
                 </button>
                 <button type="submit" class="btn-primary">
@@ -157,24 +168,24 @@
             </form>
           </section>
 
-          <!-- Kolom Kanan: Keamanan, Sesi, dan Hapus Foto -->
-          <div class="side-col">
+          <!-- Kolom Kanan: Keamanan Akun, Sesi Pengguna & Hapus Foto -->
+          <div class="right-col">
 
-            <!-- Ubah Kata Sandi -->
+            <!-- Keamanan Akun -->
             <section class="card-panel">
-              <div class="panel-header">
-                <h3 class="panel-title">Keamanan Akun</h3>
-                <p class="panel-desc">Perbarui kata sandi untuk menjaga keamanan akun.</p>
+              <div class="card-header">
+                <h3 class="card-title">Keamanan Akun</h3>
+                <p class="card-subtitle">Perbarui kata sandi untuk menjaga keamanan akun.</p>
               </div>
 
-              <form class="form-stack" action="profil.php" method="post">
+              <form action="profil.php" method="post" class="form-stack">
                 <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
                 <input type="hidden" name="aksi" value="ubah_sandi" />
 
                 <div class="field-group">
-                  <label for="sandi-lama" class="field-label">Kata Sandi Saat Ini</label>
+                  <label for="sandi-saat-ini" class="field-label">Kata Sandi Saat Ini</label>
                   <input
-                    id="sandi-lama"
+                    id="sandi-saat-ini"
                     type="password"
                     name="sandi_saat_ini"
                     placeholder="Masukkan kata sandi saat ini"
@@ -189,6 +200,7 @@
                     id="sandi-baru"
                     type="password"
                     name="sandi_baru"
+                    minlength="8"
                     placeholder="Minimal 8 karakter"
                     required="required"
                     class="form-control"
@@ -196,18 +208,19 @@
                 </div>
 
                 <div class="field-group">
-                  <label for="sandi-konfirm" class="field-label">Konfirmasi Kata Sandi Baru</label>
+                  <label for="konfirmasi-sandi" class="field-label">Konfirmasi Kata Sandi Baru</label>
                   <input
-                    id="sandi-konfirm"
+                    id="konfirmasi-sandi"
                     type="password"
                     name="konfirmasi_sandi"
+                    minlength="8"
                     placeholder="Ulangi kata sandi baru"
                     required="required"
                     class="form-control"
                   />
                 </div>
 
-                <button type="submit" class="btn-tonal full-width">
+                <button type="submit" class="btn-soft-primary full-width">
                   <span class="material-symbols-outlined">lock_reset</span>
                   <span>Perbarui Kata Sandi</span>
                 </button>
@@ -215,29 +228,31 @@
             </section>
 
             <!-- Sesi Pengguna -->
-            <section class="card-panel row-between">
-              <div class="compact-info">
-                <h3 class="compact-title">Sesi Pengguna</h3>
-                <p class="compact-desc">Akhiri sesi login pada perangkat ini.</p>
+            <section class="card-panel session-card">
+              <div class="inline-card-info">
+                <h3 class="card-title-sm">Sesi Pengguna</h3>
+                <p class="card-subtitle">Akhiri sesi login pada perangkat ini.</p>
               </div>
-              <a href="logout.php" class="btn-outline shrink-0">
-                <span class="material-symbols-outlined">logout</span>
-                <span>Keluar</span>
-              </a>
+              <form action="logout.php" method="post" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}" />
+                <button type="submit" class="btn-outline">
+                  <span class="material-symbols-outlined">logout</span>
+                  <span>Keluar</span>
+                </button>
+              </form>
             </section>
 
-            <!-- HAPUS_FOTO_START -->
-            <section class="card-panel danger-border row-between">
-              <div class="compact-info">
-                <h3 class="compact-title text-error">Hapus Foto Profil</h3>
-                <p class="compact-desc">Hapus foto profil saat ini dan kembali ke inisial bawaan.</p>
+            <!-- Hapus Foto Profil -->
+            <section class="card-panel danger-card">
+              <div class="inline-card-info">
+                <h3 class="danger-title">Hapus Foto Profil</h3>
+                <p class="danger-subtitle">Hapus foto profil saat ini dan kembali ke ikon bawaan.</p>
               </div>
-              <button type="button" onclick="openDeleteModal()" class="btn-danger shrink-0">
+              <button type="button" onclick="openDeleteModal()" class="btn-danger">
                 <span class="material-symbols-outlined">delete</span>
                 <span>Hapus Foto</span>
               </button>
             </section>
-            <!-- HAPUS_FOTO_END -->
 
           </div>
         </div>
@@ -249,15 +264,15 @@
   <div id="delete-profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="delete-modal-title" class="modal-title text-error">Konfirmasi Hapus Foto</h2>
-          <p class="modal-desc">Foto profil saat ini akan dihapus permanen dan tampilan kembali ke avatar bawaan.</p>
+        <div class="modal-title-group">
+          <h2 id="delete-modal-title" class="modal-title-error">Konfirmasi Hapus Foto</h2>
+          <p class="modal-desc">Foto profil saat ini akan dihapus dan tampilan kembali ke ikon bawaan.</p>
         </div>
         <button type="button" onclick="closeDeleteModal()" aria-label="Tutup dialog" class="modal-close-btn">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
-      <div class="modal-actions">
+      <div class="modal-footer">
         <button type="button" onclick="closeDeleteModal()" class="btn-outline">
           <span>Batal</span>
         </button>
@@ -273,53 +288,94 @@
   </div>
 
   <script type="text/javascript">
+  //<![CDATA[
     var avatarInput = document.getElementById('avatar-upload');
     var avatarImg = document.getElementById('avatar-preview-img');
+    var avatarIcon = document.getElementById('avatar-fallback-icon');
     var avatarReset = document.getElementById('avatar-reset-btn');
-    var formResetBtn = document.getElementById('form-reset-btn');
-    var originalAvatarSrc = avatarImg ? avatarImg.src : '';
+    var fileLabel = document.getElementById('selected-file-label');
+    var btnResetForm = document.getElementById('btn-reset-profil');
+    var initialSrc = avatarImg ? (avatarImg.getAttribute('src') || '') : '';
+    var hasCustomPhoto = initialSrc !== '' && initialSrc.indexOf('data:image/svg+xml') !== 0;
 
-    function resetAvatarPreview() {
-      if (!avatarInput || !avatarImg || !avatarReset) return;
-      avatarInput.value = '';
-      avatarImg.src = originalAvatarSrc;
-      avatarReset.classList.add('hidden');
+    function syncInitialAvatar() {
+      if (!avatarImg || !avatarIcon) return;
+      if (hasCustomPhoto) {
+        avatarImg.src = initialSrc;
+        avatarImg.classList.remove('hidden');
+        avatarIcon.classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        avatarIcon.classList.remove('hidden');
+      }
     }
 
-    if (avatarInput && avatarImg && avatarReset) {
-      avatarInput.onchange = function(e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function(ev) {
-          avatarImg.src = String((ev.target && ev.target.result) || originalAvatarSrc);
-          avatarReset.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
-      };
+    function resetAvatarPreview() {
+      if (avatarInput) avatarInput.value = '';
+      if (avatarReset) avatarReset.classList.add('hidden');
+      if (fileLabel) {
+        fileLabel.textContent = '';
+        fileLabel.classList.add('hidden');
+      }
+      syncInitialAvatar();
+    }
 
+    syncInitialAvatar();
+
+    if (avatarInput && avatarImg && avatarIcon) {
+      avatarInput.onchange = function() {
+        var file = this.files && this.files[0];
+        if (!file) return;
+
+        if (fileLabel) {
+          fileLabel.textContent = 'Foto baru dipilih: ' + file.name + ' (klik Simpan Perubahan)';
+          fileLabel.classList.remove('hidden');
+        }
+        if (avatarReset) {
+          avatarReset.classList.remove('hidden');
+        }
+
+        if (window.FileReader) {
+          var reader = new FileReader();
+          reader.onload = function(ev) {
+            avatarImg.src = String((ev.target && ev.target.result) || '');
+            avatarImg.classList.remove('hidden');
+            avatarIcon.classList.add('hidden');
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+    }
+
+    if (avatarReset) {
       avatarReset.onclick = resetAvatarPreview;
     }
 
-    if (formResetBtn) {
-      formResetBtn.onclick = function() {
-        setTimeout(resetAvatarPreview, 0);
-      };
+    if (btnResetForm) {
+      btnResetForm.onclick = resetAvatarPreview;
     }
 
     function openDeleteModal() {
       var modal = document.getElementById('delete-profile-modal');
       if (!modal) return;
       modal.classList.remove('hidden');
-      modal.classList.add('open');
     }
 
     function closeDeleteModal() {
       var modal = document.getElementById('delete-profile-modal');
       if (!modal) return;
       modal.classList.add('hidden');
-      modal.classList.remove('open');
     }
+
+    var deleteModal = document.getElementById('delete-profile-modal');
+    if (deleteModal) {
+      deleteModal.onclick = function(e) {
+        if (e.target === deleteModal) {
+          closeDeleteModal();
+        }
+      };
+    }
+  //]]>
   </script>
 </body>
 </html>
