@@ -1,216 +1,260 @@
 <?php
 session_start();
-require_once __DIR__ . "/config/database.php";
 
-// Wajib login
 if (!isset($_SESSION["id_pengguna"])) {
     header("Location: login.php");
     exit;
 }
 
+require_once __DIR__ . "/config/database.php";
+
 function aman($teks) {
     return htmlspecialchars((string)$teks, ENT_QUOTES, "UTF-8");
-}
-
-function buatAvatarDefault($nama) {$kata = preg_split('/\s+/', trim((string)$nama));$inisial = "";
-    foreach ($kata as$bagian) {
-        if ($bagian !== "") {
-            $inisial .= strtoupper(substr($bagian, 0, 1));
-            if (strlen($inisial) >= 2) {
-                break;
-            }
-        }
-    }
-    if ($inisial === "") {
-        $inisial = "CS";
-    }
-
-    $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">'
-        . '<rect width="160" height="160" rx="80" fill="#00236F"/>'
-        . '<text x="80" y="92" font-family="Arial, sans-serif" font-size="52" font-weight="bold" '
-        . 'fill="#ffffff" text-anchor="middle">' . htmlspecialchars($inisial, ENT_XML1, "UTF-8") . '</text>'
-        . '</svg>';
-
-    return "data:image/svg+xml;charset=UTF-8," . rawurlencode($svg);
 }
 
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-$id = (int)$_SESSION["id_pengguna"];
-$pesan = "";
-$berhasil = false;
+$idPengguna = (int)$_SESSION["id_pengguna"];
+$pesan      = $_SESSION["flash_pesan"] ?? "";
+$kelasPesan = $_SESSION["flash_kelas"] ?? "";
+unset($_SESSION["flash_pesan"], $_SESSION["flash_kelas"]);
 
-// Ambil data pengguna dari MySQL
-$stmt =$koneksi->prepare(
-    "SELECT id_pengguna, nama_lengkap, email, kata_sandi,
-            peran, nomor_identitas, no_telepon, foto_profil
-     FROM pengguna
-     WHERE id_pengguna = ?"
-);
-$stmt->execute([$id]);
-$pengguna =$stmt->fetch(PDO::FETCH_ASSOC);
+// Ambil struktur kolom tabel `pengguna` agar aman untuk semua kolom profil
+try {
+    $colsStmt = $koneksi->query("SHOW COLUMNS FROM pengguna");
+    $kolomTabel = $colsStmt->fetchAll(PDO::FETCH_COLUMN);
 
-if (!$pengguna) {
-    session_destroy();
-    header("Location: login.php");
-    exit;
+    // Pastikan kolom foto_profil tersedia di tabel pengguna
+    if (!in_array("foto_profil", $kolomTabel, true) && !in_array("foto", $kolomTabel, true)) {
+        try {
+            $koneksi->exec("ALTER TABLE pengguna ADD COLUMN foto_profil VARCHAR(255) NULL");
+            $kolomTabel[] = "foto_profil";
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        }
+    }
+
+    $stmt = $koneksi->prepare("SELECT * FROM pengguna WHERE id_pengguna = ? LIMIT 1");
+    $stmt->execute([$idPengguna]);
+    $pengguna = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$pengguna) {
+        header("Location: login.php");
+        exit;
+    }
+} catch (PDOException $e) {
+    die("Kesalahan database: " . $e->getMessage());
 }
 
-// Proses ketika form dikirim
+// Deteksi nama kolom opsional pada tabel `pengguna`
+$kolomNim   = in_array("nomor_identitas", $kolomTabel, true) ? "nomor_identitas" : (in_array("nim", $kolomTabel, true) ? "nim" : null);
+$kolomTelp  = in_array("no_telepon", $kolomTabel, true) ? "no_telepon" : (in_array("no_hp", $kolomTabel, true) ? "no_hp" : (in_array("telepon", $kolomTabel, true) ? "telepon" : null));
+$kolomProdi = in_array("program_studi", $kolomTabel, true) ? "program_studi" : (in_array("prodi", $kolomTabel, true) ? "prodi" : null);
+$kolomFoto  = in_array("foto_profil", $kolomTabel, true) ? "foto_profil" : (in_array("foto", $kolomTabel, true) ? "foto" : null);
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $token =$_POST["csrf_token"] ?? "";
+    $token = $_POST["csrf_token"] ?? "";
+    $aksi  = $_POST["aksi"] ?? "";
 
     if (!is_string($token) || !hash_equals($_SESSION["csrf_token"], $token)) {
         http_response_code(403);
-        exit("Token tidak valid.");
+        exit("Permintaan tidak valid.");
     }
 
-    $aksi =$_POST["aksi"] ?? "update_profil";
+    // 1. Update Profil & Unggah Foto Profil
+    if ($aksi === "update_profil") {
+        $namaLengkap    = trim($_POST["nama_lengkap"] ?? "");
+        $nomorIdentitas = trim($_POST["nomor_identitas"] ?? "");
+        $noTelepon      = trim($_POST["no_telepon"] ?? "");
+        $programStudi   = trim($_POST["program_studi"] ?? "");
 
-    if ($aksi === "hapus_foto_profil") {
-        if (!empty($pengguna["foto_profil"])) {
-            $pathLama = __DIR__ . "/" . ltrim((string)$pengguna["foto_profil"], "/");
-            if (is_file($pathLama)) {
-                @unlink($pathLama);
-            }
-
-            $hapusFotoStmt =$koneksi->prepare(
-                "UPDATE pengguna SET foto_profil = NULL WHERE id_pengguna = ?"
-            );
-            $hapusFotoStmt->execute([$id]);
-
-            $berhasil = true;
-            $pesan = "Foto profil berhasil dihapus.";
-
-            $stmt->execute([$id]);
-            $pengguna =$stmt->fetch(PDO::FETCH_ASSOC);
-        } else {
-            $pesan = "Tidak ada foto profil yang tersimpan.";
+        if ($namaLengkap === "") {
+            $_SESSION["flash_pesan"] = "Nama lengkap wajib diisi.";
+            $_SESSION["flash_kelas"] = "bg-error-container";
+            header("Location: profil.php");
+            exit;
         }
-    } elseif ($aksi === "ubah_sandi") {
-        $sandiSaatIni =$_POST["sandi_saat_ini"] ?? "";
-        $sandiBaru =$_POST["sandi_baru"] ?? "";
-        $konfirmasiSandi =$_POST["konfirmasi_sandi"] ?? "";
 
-      if ($sandiSaatIni === "" || $sandiBaru === "" || $konfirmasiSandi === "") {
-            $pesan = "Semua kolom kata sandi wajib diisi.";
-        } elseif (!password_verify($sandiSaatIni, (string)$pengguna["kata_sandi"])) {
-            $pesan = "Kata sandi saat ini tidak sesuai.";
+        $namaFileBaru = ($kolomFoto !== null) ? ($pengguna[$kolomFoto] ?? null) : null;
+
+        // Proses upload foto jika pengguna memilih file baru
+        if ($kolomFoto !== null && isset($_FILES["foto_profil"]) && $_FILES["foto_profil"]["error"] !== UPLOAD_ERR_NO_FILE) {
+            if ($_FILES["foto_profil"]["error"] === UPLOAD_ERR_OK) {
+                $fileTmp  = $_FILES["foto_profil"]["tmp_name"];
+                $fileName = $_FILES["foto_profil"]["name"];
+                $fileSize = $_FILES["foto_profil"]["size"];
+                $ext      = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+                $allowed  = ["jpg", "jpeg", "png", "webp"];
+
+                if (!in_array($ext, $allowed, true)) {
+                    $_SESSION["flash_pesan"] = "Format foto harus JPG, JPEG, PNG, atau WEBP.";
+                    $_SESSION["flash_kelas"] = "bg-error-container";
+                    header("Location: profil.php");
+                    exit;
+                }
+
+                if ($fileSize > 2 * 1024 * 1024) {
+                    $_SESSION["flash_pesan"] = "Ukuran maksimal foto profil adalah 2MB.";
+                    $_SESSION["flash_kelas"] = "bg-error-container";
+                    header("Location: profil.php");
+                    exit;
+                }
+
+                $uploadDir = __DIR__ . "/uploads/profil/";
+                if (!is_dir($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+
+                $fileBaru = "profil_" . $idPengguna . "_" . time() . "." . $ext;
+                $tujuan   = $uploadDir . $fileBaru;
+
+                if (move_uploaded_file($fileTmp, $tujuan)) {
+                    // Hapus foto lama jika ada
+                    if (!empty($namaFileBaru)) {
+                        $fileLama = basename($namaFileBaru);
+                        if (is_file($uploadDir . $fileLama)) {
+                            @unlink($uploadDir . $fileLama);
+                        }
+                    }
+                    $namaFileBaru = $fileBaru;
+                } else {
+                    $_SESSION["flash_pesan"] = "Gagal menyimpan foto ke folder uploads/profil/.";
+                    $_SESSION["flash_kelas"] = "bg-error-container";
+                    header("Location: profil.php");
+                    exit;
+                }
+            } else {
+                $_SESSION["flash_pesan"] = "Terjadi kesalahan saat mengunggah foto.";
+                $_SESSION["flash_kelas"] = "bg-error-container";
+                header("Location: profil.php");
+                exit;
+            }
+        }
+
+        // Susun query UPDATE sesuai kolom yang ada di tabel `pengguna`
+        $setFields = ["nama_lengkap = ?"];
+        $params    = [$namaLengkap];
+
+        if ($kolomNim !== null) {
+            $setFields[] = "{$kolomNim} = ?";
+            $params[]    = $nomorIdentitas;
+        }
+        if ($kolomTelp !== null) {
+            $setFields[] = "{$kolomTelp} = ?";
+            $params[]    = $noTelepon;
+        }
+        if ($kolomProdi !== null) {
+            $setFields[] = "{$kolomProdi} = ?";
+            $params[]    = $programStudi;
+        }
+        if ($kolomFoto !== null) {
+            $setFields[] = "{$kolomFoto} = ?";
+            $params[]    = $namaFileBaru;
+        }
+
+        $params[] = $idPengguna;
+
+        try {
+            $sql = "UPDATE pengguna SET " . implode(", ", $setFields) . " WHERE id_pengguna = ?";
+            $stmtUpd = $koneksi->prepare($sql);
+            $stmtUpd->execute($params);
+
+            $_SESSION["nama_lengkap"] = $namaLengkap;
+            $_SESSION["flash_pesan"]  = "Perubahan profil berhasil disimpan.";
+            $_SESSION["flash_kelas"]  = "bg-success-container";
+        } catch (PDOException $e) {
+            $_SESSION["flash_pesan"] = "Gagal memperbarui profil: " . $e->getMessage();
+            $_SESSION["flash_kelas"] = "bg-error-container";
+        }
+
+        header("Location: profil.php");
+        exit;
+    }
+
+    // 2. Ubah Kata Sandi
+    elseif ($aksi === "ubah_sandi") {
+        $sandiSaatIni    = $_POST["sandi_saat_ini"] ?? "";
+        $sandiBaru       = $_POST["sandi_baru"] ?? "";
+        $konfirmasiSandi = $_POST["konfirmasi_sandi"] ?? "";
+
+        if ($sandiSaatIni === "" || $sandiBaru === "" || $konfirmasiSandi === "") {
+            $_SESSION["flash_pesan"] = "Semua kolom kata sandi wajib diisi.";
+            $_SESSION["flash_kelas"] = "bg-error-container";
+        } elseif (!password_verify($sandiSaatIni, $pengguna["kata_sandi"])) {
+            $_SESSION["flash_pesan"] = "Kata sandi saat ini tidak sesuai.";
+            $_SESSION["flash_kelas"] = "bg-error-container";
         } elseif (strlen($sandiBaru) < 8) {
-            $pesan = "Kata sandi baru minimal 8 karakter.";
+            $_SESSION["flash_pesan"] = "Kata sandi baru minimal harus 8 karakter.";
+            $_SESSION["flash_kelas"] = "bg-error-container";
         } elseif ($sandiBaru !== $konfirmasiSandi) {
-            $pesan = "Konfirmasi kata sandi baru tidak cocok.";
+            $_SESSION["flash_pesan"] = "Konfirmasi kata sandi baru tidak cocok.";
+            $_SESSION["flash_kelas"] = "bg-error-container";
         } else {
             $hashBaru = password_hash($sandiBaru, PASSWORD_DEFAULT);
-            $updSandi =$koneksi->prepare(
-                "UPDATE pengguna SET kata_sandi = ? WHERE id_pengguna = ?"
-            );
-            $updSandi->execute([$hashBaru,$id]);
+            $updPass  = $koneksi->prepare("UPDATE pengguna SET kata_sandi = ? WHERE id_pengguna = ?");
+            $updPass->execute([$hashBaru, $idPengguna]);
 
-            $berhasil = true;
-            $pesan = "Kata sandi berhasil diperbarui.";
-            $stmt->execute([$id]);
-            $pengguna =$stmt->fetch(PDO::FETCH_ASSOC);
+            $_SESSION["flash_pesan"] = "Kata sandi berhasil diperbarui.";
+            $_SESSION["flash_kelas"] = "bg-success-container";
         }
-    } else {
-        $nama = trim($_POST["nama_lengkap"] ?? "");
-        $identitas = trim($_POST["nomor_identitas"] ?? "");
-        $telepon = trim($_POST["no_telepon"] ?? "");
-        $fotoBaruDb =$pengguna["foto_profil"] ?? null;
-        $errorUpload = "";
 
-        // Proses upload foto profil baru jika dipilih
-        if (isset($_FILES["foto_profil"]) && $_FILES["foto_profil"]["error"] !== UPLOAD_ERR_NO_FILE) {
-            $fileFoto =$_FILES["foto_profil"];
+        header("Location: profil.php");
+        exit;
+    }
 
-            if ($fileFoto["error"] !== UPLOAD_ERR_OK) {
-                $errorUpload = "Gagal mengunggah foto profil. Silakan coba lagi.";
-            } elseif ($fileFoto["size"] > 2 * 1024 * 1024) {
-                $errorUpload = "Ukuran foto profil maksimal 2 MB.";
-            } else {
-                $finfo = finfo_open(FILEINFO_MIME_TYPE);$mime = finfo_file($finfo,$fileFoto["tmp_name"]);
-                finfo_close($finfo);
+    // 3. Hapus Foto Profil
+    elseif ($aksi === "hapus_foto_profil") {
+        $uploadDir = __DIR__ . "/uploads/profil/";
+        $fotoLama  = ($kolomFoto !== null) ? ($pengguna[$kolomFoto] ?? "") : "";
 
-                $ekstensiDiizinkan = [
-                    "image/jpeg" => "jpg",
-                    "image/png" => "png",
-                    "image/webp" => "webp"
-                ];
-
-                if ($errorUpload !== "") {
-                    $pesan = $errorUpload;
-                } elseif ($nama === "") {
-                    $pesan = "Nama lengkap wajib diisi.";
-                } elseif (strlen($nama) > 100) {
-                    $pesan = "Nama lengkap maksimal 100 karakter.";
-                } elseif ($identitas !== "" && !preg_match('/^[0-9]+$/', $identitas)) {
-                    $pesan = "Nomor identitas / NIM hanya boleh berisi angka.";
-                } elseif (strlen($identitas) > 30) {
-                    $pesan = "Nomor identitas maksimal 30 karakter.";
-                } elseif ($telepon !== "" && !preg_match('/^[0-9+\-\s]+$/', $telepon)) {
-                    $pesan = "Nomor telepon hanya boleh berisi karakter angka yang valid.";
-                } elseif (strlen($telepon) > 20) {
-                    $pesan = "Nomor telepon maksimal 20 karakter.";
-                }
+        if ($kolomFoto !== null && !empty($fotoLama)) {
+            $fileLama = basename($fotoLama);
+            if (is_file($uploadDir . $fileLama)) {
+                @unlink($uploadDir . $fileLama);
             }
-        }
 
-        if ($errorUpload !== "") {
-            $pesan =$errorUpload;
-        } elseif ($nama === "") {
-            $pesan = "Nama lengkap wajib diisi.";
-        } elseif (strlen($nama) > 100) {$pesan = "Nama lengkap maksimal 100 karakter.";
-        } elseif ($identitas !== "" && !preg_match('/^[0-9]+$/', $identitas)) {$pesan = "Nomor identitas / NIM hanya boleh berisi angka.";
-        } elseif (strlen($identitas) > 30) {$pesan = "Nomor identitas maksimal 30 karakter.";
-        } elseif ($telepon !== "" && !preg_match('/^[0-9+\-\s]+$/', $telepon)) {$pesan = "Nomor telepon hanya boleh berisi karakter angka yang valid.";
-        } elseif (strlen($telepon) > 20) {$pesan = "Nomor telepon maksimal 20 karakter.";
+            $hapus = $koneksi->prepare("UPDATE pengguna SET {$kolomFoto} = NULL WHERE id_pengguna = ?");
+            $hapus->execute([$idPengguna]);
+
+            $_SESSION["flash_pesan"] = "Foto profil berhasil dihapus dan dikembalikan ke ikon bawaan.";
+            $_SESSION["flash_kelas"] = "bg-success-container";
         } else {
-            $update =$koneksi->prepare(
-                "UPDATE pengguna
-                 SET nama_lengkap = ?,
-                     nomor_identitas = ?,
-                     no_telepon = ?,
-                     foto_profil = ?
-                 WHERE id_pengguna = ?"
-            );
-
-            $update->execute([$nama,
-                $identitas !== "" ? $identitas : null,
-                $telepon !== "" ? $telepon : null,
-                $fotoBaruDb,$id
-            ]);
-
-            $_SESSION["nama_lengkap"] = $nama;
-            $berhasil = true;
-            $pesan = "Profil dan foto berhasil diperbarui!";
-
-            $stmt->execute([$id]);
-            $pengguna =$stmt->fetch(PDO::FETCH_ASSOC);
+            $_SESSION["flash_pesan"] = "Saat ini Anda sudah menggunakan ikon bawaan.";
+            $_SESSION["flash_kelas"] = "bg-error-container";
         }
+
+        header("Location: profil.php");
+        exit;
     }
 }
 
-// Tentukan URL foto profil yang akan ditampilkan
-$adaFotoTersimpan = false;
-$fotoUrl = buatAvatarDefault($pengguna["nama_lengkap"]);
+// Siapkan path foto profil untuk profil.xhtml
+$rawFoto  = ($kolomFoto !== null) ? trim($pengguna[$kolomFoto] ?? "") : "";
+$namaFoto = $rawFoto !== "" ? basename($rawFoto) : "";
+$pathFoto = __DIR__ . "/uploads/profil/" . $namaFoto;
 
-if (!empty($pengguna["foto_profil"])) {
-    $relPath = ltrim((string)$pengguna["foto_profil"], "/");
-    $fullPath = __DIR__ . "/" . $relPath;
-    if (is_file($fullPath)) {
-        $fotoUrl =$relPath . "?v=" . filemtime($fullPath);$adaFotoTersimpan = true;
-    }
+if ($namaFoto !== "" && is_file($pathFoto)) {
+    $urlFotoProfil = "uploads/profil/" . rawurlencode($namaFoto) . "?v=" . filemtime($pathFoto);
+} else {
+    $urlFotoProfil = "";
 }
 
-$peranRaw = strtolower((string)($pengguna["peran"] ?? "mahasiswa"));
-$labelPeran = $peranRaw === "admin" ? "Administrator" : ucfirst($peranRaw);
-$deskripsiPeran =$peranRaw === "admin"
-    ? "Pengelola Ruangan & Peminjaman Kampus"
-    : "Peminjam Ruangan Kampus";
+// Peran pengguna
+$peranUser = strtolower($pengguna["peran"] ?? "mahasiswa");
+$peranTampil = "Mahasiswa";
+$deskripsiPeran = "Peminjam Ruangan Kampus";
 
-// Muat template HTML
+if ($peranUser === "admin") {
+    $peranTampil = "Admin";
+    $deskripsiPeran = "Administrator Sistem CampusSpace";
+} elseif ($peranUser === "dosen") {
+    $peranTampil = "Dosen";
+    $deskripsiPeran = "Dosen Peminjam Ruangan Kampus";
+}
+
+// Muat template XHTML
 $html = file_get_contents(__DIR__ . "/profil.xhtml");
 
 if ($html === false) {
@@ -218,34 +262,24 @@ if ($html === false) {
     exit("Template profil tidak ditemukan.");
 }
 
-// Tampilkan atau hapus blok pesan notifikasi
 if ($pesan !== "") {
     $html = str_replace(["<!-- PESAN_START -->", "<!-- PESAN_END -->"], "", $html);
 } else {
     $html = preg_replace('/<!-- PESAN_START -->.*?<!-- PESAN_END -->/s', "", $html);
 }
 
-// Tampilkan atau sembunyikan tombol hapus foto cepat jika sudah ada foto tersimpan
-if ($adaFotoTersimpan) {
-    $html = str_replace(["<!-- HAPUS_FOTO_START -->", "<!-- HAPUS_FOTO_END -->"], "", $html);
-} else {
-    $html = preg_replace('/<!-- HAPUS_FOTO_START -->.*?<!-- HAPUS_FOTO_END -->/s', "", $html);
-}
-
-// Isi placeholder dengan data pengguna yang sudah diamankan
 $html = strtr($html, [
-    "{{PESAN}}"            => aman($pesan),
-    "{{KELAS_PESAN}}"      => $berhasil
-        ? "bg-success-container text-on-success-container border border-success/30"
-        : "bg-error-container text-on-error-container border border-error/30",
-    "{{FOTO_PROFIL}}"      => aman($fotoUrl),
-    "{{EMAIL}}"            => aman($pengguna["email"]),
-    "{{PERAN}}"            => aman($labelPeran),
-    "{{DESKRIPSI_PERAN}}"  => aman($deskripsiPeran),
-    "{{CSRF_TOKEN}}"       => aman($_SESSION["csrf_token"]),
-    "{{NAMA_LENGKAP}}"     => aman($pengguna["nama_lengkap"]),
-    "{{NOMOR_IDENTITAS}}"  => aman($pengguna["nomor_identitas"] ?? ""),
-    "{{NO_TELEPON}}"       => aman($pengguna["no_telepon"] ?? "")
+    "{{PERAN}}"           => aman($peranTampil),
+    "{{DESKRIPSI_PERAN}}" => aman($deskripsiPeran),
+    "{{CSRF_TOKEN}}"      => aman($_SESSION["csrf_token"]),
+    "{{KELAS_PESAN}}"     => aman($kelasPesan),
+    "{{PESAN}}"           => aman($pesan),
+    "{{FOTO_PROFIL}}"     => aman($urlFotoProfil),
+    "{{NAMA_LENGKAP}}"    => aman($pengguna["nama_lengkap"] ?? ""),
+    "{{NOMOR_IDENTITAS}}" => aman($kolomNim !== null ? ($pengguna[$kolomNim] ?? "") : ""),
+    "{{EMAIL}}"           => aman($pengguna["email"] ?? ""),
+    "{{NO_TELEPON}}"      => aman($kolomTelp !== null ? ($pengguna[$kolomTelp] ?? "") : ""),
+    "{{PROGRAM_STUDI}}"   => aman($kolomProdi !== null ? ($pengguna[$kolomProdi] ?? "") : "")
 ]);
 
 echo $html;
