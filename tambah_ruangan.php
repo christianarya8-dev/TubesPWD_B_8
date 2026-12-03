@@ -128,7 +128,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $idRuanganBaru = (int)$koneksi->lastInsertId();
 
             // Simpan fasilitas jika tabel fasilitas tersedia
-            // Simpan fasilitas jika tabel fasilitas tersedia
             if (!empty($valFasilitas)) {
                 $stmtCekFas = $koneksi->prepare(
                     "SELECT id_fasilitas
