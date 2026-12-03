@@ -268,9 +268,7 @@ body {
   color: var(--on-surface-variant);
 }
 
-/* =========================================================================
-   KOMPATIBILITAS ELEMEN DINAMIS DARI riwayat_peminjaman.php
-   ========================================================================= */
+/*KOMPATIBILITAS ELEMEN DINAMIS DARI riwayat_peminjaman.php*/
 
 .hidden {
   display: none !important;

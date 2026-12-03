@@ -7,8 +7,6 @@ SET time_zone = "+00:00";
 -- Database: `campusspace`
 --
 
--- --------------------------------------------------------
-
 --
 -- Table structure for table `fasilitas`
 --
@@ -18,8 +16,6 @@ CREATE TABLE `fasilitas` (
   `nama_fasilitas` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
 --
 -- Table structure for table `fasilitas_ruangan`
 --
@@ -28,8 +24,6 @@ CREATE TABLE `fasilitas_ruangan` (
   `id_ruangan` int(11) NOT NULL,
   `id_fasilitas` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
 
 --
 -- Table structure for table `gedung`
@@ -41,8 +35,6 @@ CREATE TABLE `gedung` (
   `lokasi` varchar(150) DEFAULT NULL,
   `deskripsi` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
 
 --
 -- Table structure for table `peminjaman`
@@ -62,8 +54,6 @@ CREATE TABLE `peminjaman` (
   `tanggal_pengajuan` timestamp NULL DEFAULT current_timestamp()
 ) ;
 
--- --------------------------------------------------------
-
 --
 -- Table structure for table `pengguna`
 --
@@ -79,8 +69,6 @@ CREATE TABLE `pengguna` (
   `foto_profil` varchar(255) DEFAULT NULL,
   `tanggal_daftar` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
 
 --
 -- Table structure for table `ruangan`

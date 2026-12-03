@@ -449,9 +449,7 @@ body {
   color: var(--error);
 }
 
-/* =========================================================================
-   KOMPATIBILITAS ELEMEN DINAMIS DARI admin_peminjaman.php
-   ========================================================================= */
+/*KOMPATIBILITAS ELEMEN DINAMIS DARI admin_peminjaman.php*/
 
 .hidden {
   display: none !important;
