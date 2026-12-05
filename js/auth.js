@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const inputKonfirmasi = form.querySelector('[name="konfirmasi_sandi"]');
     const inputIdentitas = form.querySelector('[name="nomor_identitas"]');
     const inputTelepon = form.querySelector('[name="no_telepon"]');
-    
 
     
     // Validasi input email
@@ -22,18 +21,10 @@ document.addEventListener("DOMContentLoaded", function () {
         statusEmailEl.textContent = teks;
         statusEmailEl.className = "status-email" + (status ? " " + status : "");
         inputEmail.classList.remove("input-error", "input-sukses");
-
         if (status === "terpakai") {
             inputEmail.classList.add("input-error");
-            statusEmailEl.style.color = "#BA1A1A";
-            statusEmailEl.style.fontWeight = "600";
         } else if (status === "tersedia") {
             inputEmail.classList.add("input-sukses");
-            statusEmailEl.style.color = "#15803D";
-            statusEmailEl.style.fontWeight = "600";
-        } else {
-            statusEmailEl.style.color = "#444651";
-            statusEmailEl.style.fontWeight = "400";
         }
     }
 
@@ -145,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Tambahkan checkbox "Tampilkan Password" (cegah duplikasi dengan pengecekan ID)
-    if (inputSandi && !document.getElementById("toggle-password") && !document.getElementById("toggle-reg-password") && !document.getElementById("toggle_sandi")) {
+    if (inputSandi && !document.getElementById("toggle_sandi")) {
         const wadahToggle = document.createElement("div");
         wadahToggle.style.marginTop = "8px";
         wadahToggle.style.fontSize = "14px";
